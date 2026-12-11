@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radiant Soul Clinic | Skin, Hair &amp; Aesthetics in Kolkata</title>
+
+  <!-- Fonts: Playfair Display (500, 600) + Inter (400, 500, 600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/images/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/brand/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#6A0F2C">
+</head>
+<body>
+
+  <!-- ============ HEADER ============
+       The wrapper reserves the header's height so the page does not jump
+       when the header switches to position: fixed on scroll. -->
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="container site-header__inner">
+
+        <a href="#" class="brand" aria-label="Radiant Soul Clinic: Skin, Hair and Aesthetics, home">
+          <span class="brand__logo">
+            <img src="assets/images/brand/logo@256.png" srcset="assets/images/brand/logo@256.png 1x, assets/images/brand/logo.png 2x" alt="" width="256" height="256" fetchpriority="high">
+          </span>
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__text">
+            <span class="brand__name">Radiant Soul<br>Clinic</span>
+            <span class="brand__tagline">Skin • Hair • Aesthetics</span>
+          </span>
+        </a>
+
+        <a href="#book" class="btn btn--primary">Book an Appointment <span aria-hidden="true">→</span></a>
+
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+    <!-- SECTION 1: Hero (header sits visually inside the hero) -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow eyebrow--line hero__eyebrow">Look Radiant. Feel Confident.</p>
+          <h1 class="hero__title" id="hero-title">Expert Skin, Hair &amp; Aesthetic Care in Kolkata</h1>
+          <p class="hero__text">Personalized, medically supervised care designed to bring out your natural beauty.</p>
+          <div class="hero__actions">
+            <a href="#book" class="btn btn--primary">Book an Appointment <span aria-hidden="true">→</span></a>
+            <a href="#treatments" class="btn btn--outline">Explore Treatments</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__arc" aria-hidden="true"></div>
+      <div class="hero__media is-placeholder">
+        <!-- HERO IMAGE: add assets/images/hero.jpg, uncomment this img, and remove the .is-placeholder class from .hero__media -->
+        <!-- <img src="assets/images/hero.jpg" alt="Doctor examining a patient's skin at Radiant Soul Clinic" width="1600" height="1200" fetchpriority="high" decoding="async"> -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: Clinic benefits strip -->
+    <section class="benefits" aria-label="Why choose Radiant Soul Clinic">
+      <div class="container">
+        <ul class="benefits__list">
+          <li class="benefits__item">
+            <svg class="benefits__icon" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+              <path d="M12 20c-2.4-1.9-3.6-4.4-3.6-7.3 0-2.6 1.3-5 3.6-7.2 2.3 2.2 3.6 4.6 3.6 7.2 0 2.9-1.2 5.4-3.6 7.3Z"/>
+              <path d="M12 20c-4.1 0-7.6-2.6-8.6-6.9 1.9-.4 3.7-.1 5.3.7"/>
+              <path d="M12 20c4.1 0 7.6-2.6 8.6-6.9-1.9-.4-3.7-.1-5.3.7"/>
+              <path d="M8.5 9.6C7 8.8 5.4 8.5 3.8 8.6c-.1 1.6.2 3.1.8 4.4"/>
+              <path d="M15.5 9.6c1.5-.8 3.1-1.1 4.7-1 .1 1.6-.2 3.1-.8 4.4"/>
+            </svg>
+            <span class="benefits__label">Personalized<br> Treatment Plan</span>
+          </li>
+          <li class="benefits__item">
+            <svg class="benefits__icon" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+              <path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span class="benefits__label">Medical Expertise</span>
+          </li>
+          <li class="benefits__item">
+            <svg class="benefits__icon" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+              <path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>
+            </svg>
+            <span class="benefits__label">Holistic Healthcare</span>
+          </li>
+          <li class="benefits__item">
+            <svg class="benefits__icon" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+              <path d="M12 2.5c.8 5.3 4.2 8.7 9.5 9.5-5.3.8-8.7 4.2-9.5 9.5-.8-5.3-4.2-8.7-9.5-9.5 5.3-.8 8.7-4.2 9.5-9.5Z"/>
+            </svg>
+            <span class="benefits__label">Ageless &amp; Healthy Skin</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- SECTION 10: Book Your Appointment Today (placed after the hero band) -->
+    <section class="booking" id="book" aria-labelledby="booking-title">
+      <div class="container">
+        <div class="booking__panel reveal">
+          <span class="booking__circle" aria-hidden="true"></span>
+          <svg class="booking__leaf" viewBox="0 0 180 260" aria-hidden="true" focusable="false">
+            <path d="M150 256C122 205 98 140 90 8"/>
+            <path d="M140 230Q160 206 178 205Q166 232 140 230Z"/>
+            <path d="M125 195Q95 170 55 175Q85 201 125 195Z"/>
+            <path d="M112 160Q140 130 170 135Q146 165 112 160Z"/>
+            <path d="M102 125Q75 100 45 105Q70 131 102 125Z"/>
+            <path d="M95 90Q120 62 150 65Q128 95 95 90Z"/>
+            <path d="M92 55Q72 35 50 38Q66 60 92 55Z"/>
+            <path d="M125 195L80 181M112 160L150 141M102 125L64 110M95 90L130 72"/>
+          </svg>
+
+          <div class="booking__intro">
+            <h2 class="booking__title" id="booking-title">Book Your Appointment Today</h2>
+            <span class="booking__rule" aria-hidden="true"></span>
+            <p class="booking__text">Take the first step towards healthier, radiant skin and well-being.</p>
+          </div>
+
+          <span class="booking__divider" aria-hidden="true"></span>
+
+          <form class="booking-form" novalidate data-booking-form>
+            <div class="booking-form__field">
+              <label class="booking-form__label" for="booking-name">Name</label>
+              <div class="booking-form__input">
+                <svg class="booking-form__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+                <input class="booking-form__control" type="text" id="booking-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="booking-name-error">
+              </div>
+              <p class="booking-form__error" id="booking-name-error" hidden>Please enter your name.</p>
+            </div>
+
+            <div class="booking-form__field">
+              <label class="booking-form__label" for="booking-phone">Phone</label>
+              <div class="booking-form__input">
+                <svg class="booking-form__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21.5 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 3.7 2 2 0 0 1 3.6 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg>
+                <input class="booking-form__control" type="tel" id="booking-phone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="booking-phone-error">
+              </div>
+              <p class="booking-form__error" id="booking-phone-error" hidden>Please enter a valid 10-digit mobile number.</p>
+            </div>
+
+            <div class="booking-form__field">
+              <label class="booking-form__label" for="booking-concern">Choose a Concern</label>
+              <div class="booking-form__input">
+                <svg class="booking-form__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 16v4M17 18h4"/></svg>
+                <select class="booking-form__control booking-form__select" id="booking-concern" name="concern" required aria-describedby="booking-concern-error">
+                  <option value="" disabled selected>Choose a concern</option>
+                  <option>Acne &amp; Pimples</option>
+                  <option>Acne Marks &amp; Scars</option>
+                  <option>Pigmentation &amp; Uneven Tone</option>
+                  <option>Fine Lines &amp; Wrinkles</option>
+                  <option>Sagging or Loose Skin</option>
+                  <option>Dark Circles &amp; Under-Eyes</option>
+                  <option>Dull or Tired Skin</option>
+                  <option>Unwanted Hair</option>
+                  <option>Hair Fall &amp; Thinning</option>
+                  <option>Body Contouring</option>
+                  <option>Not sure – need a consultation</option>
+                </select>
+              </div>
+              <p class="booking-form__error" id="booking-concern-error" hidden>Please choose what you would like treated.</p>
+            </div>
+
+            <div class="booking-form__field">
+              <label class="booking-form__label" for="booking-duration">Choose a Duration</label>
+              <div class="booking-form__input">
+                <svg class="booking-form__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <select class="booking-form__control booking-form__select" id="booking-duration" name="concern_duration" required aria-describedby="booking-duration-error">
+                  <option value="" disabled selected>Choose a duration</option>
+                  <option>Less than 1 month</option>
+                  <option>1–6 months</option>
+                  <option>6–12 months</option>
+                  <option>1–2 years</option>
+                  <option>More than 2 years</option>
+                </select>
+              </div>
+              <p class="booking-form__error" id="booking-duration-error" hidden>Please choose how long it has been a concern.</p>
+            </div>
+
+            <div class="booking-form__honeypot" aria-hidden="true">
+              <label for="booking-website">Website</label>
+              <input type="text" id="booking-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="booking-form__actions">
+              <button type="submit" class="btn btn--primary booking-form__submit">Book Appointment <span aria-hidden="true">→</span></button>
+              <p class="booking-form__note"><svg class="booking-form__note-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>We will call you back to confirm your slot. Your details are not shared with anyone.</p>
+              <p class="booking-form__alert" role="alert" hidden>Something went wrong. Please try again or call us on +91 98756 43210.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION 3: About Radiant Soul Clinic -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__decor" aria-hidden="true">
+        <span class="about__glow"></span>
+        <span class="about__circle"></span>
+      </div>
+
+      <div class="about__inner">
+        <div class="about__visual">
+          <div class="about__media reveal">
+            <img src="assets/images/image_5jpeg.jpeg" alt="Reception area at Radiant Soul Clinic with a gold-trimmed front desk, framed certificates and lounge seating" width="1024" height="768" loading="lazy" decoding="async">
+          </div>
+          <div class="about__inset reveal">
+            <img src="assets/images/image_10.jpeg" alt="Procedure room at Radiant Soul Clinic with a recliner chair and treatment machines" width="768" height="1024" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="about__content reveal">
+          <p class="eyebrow">About Radiant Soul Clinic</p>
+          <h2 class="about__title" id="about-title">Professional Care for Timeless Beauty</h2>
+          <span class="about__rule" aria-hidden="true"></span>
+          <p class="about__text">At Radiant Soul Clinic, we believe in enhancing your natural beauty with safe, effective and personalized treatments.</p>
+          <!-- ABOUT HIGHLIGHTS: new copy, approve with client -->
+          <ul class="about__highlights">
+            <li class="reveal"><svg class="about__check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.75 12.25 2.75 2.75 5.75-6"/></svg><span>Doctor-led consultations with Dr. S. K. Hasina</span></li>
+            <li class="reveal"><svg class="about__check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.75 12.25 2.75 2.75 5.75-6"/></svg><span>Treatments planned around your skin and hair type</span></li>
+            <li class="reveal"><svg class="about__check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.75 12.25 2.75 2.75 5.75-6"/></svg><span>Skin, hair and aesthetic care under one roof</span></li>
+          </ul>
+          <a href="#book" class="btn btn--primary">Get in Touch <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <svg class="about__leaf" viewBox="0 0 180 260" aria-hidden="true" focusable="false">
+        <path d="M150 256C122 205 98 140 90 8"/>
+        <path d="M140 230Q160 206 178 205Q166 232 140 230Z"/>
+        <path d="M125 195Q95 170 55 175Q85 201 125 195Z"/>
+        <path d="M112 160Q140 130 170 135Q146 165 112 160Z"/>
+        <path d="M102 125Q75 100 45 105Q70 131 102 125Z"/>
+        <path d="M95 90Q120 62 150 65Q128 95 95 90Z"/>
+        <path d="M92 55Q72 35 50 38Q66 60 92 55Z"/>
+        <path d="M125 195L80 181M112 160L150 141M102 125L64 110M95 90L130 72"/>
+      </svg>
+    </section>
+    <!-- SECTION 4: Our Expert -->
+    <section class="expert" id="expert" aria-labelledby="expert-title">
+      <div class="container">
+        <div class="expert__card reveal">
+          <svg class="expert__leaf" viewBox="0 0 180 260" aria-hidden="true" focusable="false">
+            <path d="M150 256C122 205 98 140 90 8"/>
+            <path d="M140 230Q160 206 178 205Q166 232 140 230Z"/>
+            <path d="M125 195Q95 170 55 175Q85 201 125 195Z"/>
+            <path d="M112 160Q140 130 170 135Q146 165 112 160Z"/>
+            <path d="M102 125Q75 100 45 105Q70 131 102 125Z"/>
+            <path d="M95 90Q120 62 150 65Q128 95 95 90Z"/>
+            <path d="M92 55Q72 35 50 38Q66 60 92 55Z"/>
+            <path d="M125 195L80 181M112 160L150 141M102 125L64 110M95 90L130 72"/>
+          </svg>
+
+          <div class="expert__media">
+            <img src="assets/images/image_15.jpeg" alt="Dr. S. K. Hasina, founder of Radiant Soul Clinic" width="900" height="1600" loading="lazy" decoding="async">
+          </div>
+
+          <div class="expert__content">
+            <p class="expert__label">Our Expert</p>
+            <h2 class="expert__name" id="expert-title">Dr. S. K. Hasina</h2>
+            <!-- CREDENTIALS: copied from the design mockup; confirm exact wording with the client before launch -->
+            <p class="expert__qualifications">MBBS, DDV (Med &amp; Aesthetics), (Clinical Cosmetology) (SLAVED)</p>
+            <!-- CREDENTIALS: copied from the design mockup; confirm exact wording with the client before launch -->
+            <p class="expert__role"><span>Founder &amp; CEO</span><span>25+ Years of Experience</span></p>
+            <p class="expert__text">Committed to providing personalized, professional care for your skin, hair and overall well-being.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Our Treatments -->
+    <section class="treatments" id="treatments" aria-labelledby="treatments-title">
+      <div class="container">
+        <h2 class="section-title section-title--lines" id="treatments-title">Our Treatments</h2>
+
+        <ul class="treatments__grid">
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M16 5c-5 0-8 4.2-8 10 0 7 3.6 15.5 8 15.5s8-8.5 8-15.5C24 9.2 21 5 16 5Z"/>
+              <path d="M12.5 14.5H14M18 14.5h1.5M14 23c1.2.8 2.8.8 4 0"/>
+              <path d="M29.5 4c.4 2.6 1.9 4.1 4.5 4.5-2.6.4-4.1 1.9-4.5 4.5-.4-2.6-1.9-4.1-4.5-4.5 2.6-.4 4.1-1.9 4.5-4.5Z"/>
+            </svg>
+            <span class="treatment-card__label">Chemical &amp; Cosmetic Peels Treatments</span>
+          </li>
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M18 5c-5 0-8 4.2-8 10 0 7 3.6 15.5 8 15.5s8-8.5 8-15.5C26 9.2 23 5 18 5Z"/>
+              <path d="M14.5 14.5H16M20 14.5h1.5M16 23c1.2.8 2.8.8 4 0"/>
+              <circle cx="21" cy="17.6" r=".5"/>
+              <circle cx="23.4" cy="18.4" r=".5"/>
+              <circle cx="22" cy="20.2" r=".5"/>
+            </svg>
+            <span class="treatment-card__label">Acne</span>
+          </li>
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M5.5 26.5 16 16l4 4L9.5 30.5a2.8 2.8 0 0 1-4-4Z"/>
+              <path d="m16 16 3-3 4 4-3 3"/>
+              <path d="M8.5 27.5l2-2"/>
+              <path d="M24.5 11.5l4-4M26.5 15.5l5-1.5M20.5 9.5l1.5-5"/>
+            </svg>
+            <span class="treatment-card__label">Laser Hair Reduction</span>
+          </li>
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M9 31c1.5-3.5 1.6-7.5 1-12.5C9.4 10.5 13 5 18 5s8.6 5.5 8 13.5c-.6 5-.5 9 1 12.5"/>
+              <path d="M18 9.5c-3.4 0-5.5 3-5.5 7 0 5 2.5 9.5 5.5 9.5s5.5-4.5 5.5-9.5c0-4-2.1-7-5.5-7Z"/>
+              <path d="M12.6 14.5c2.6-.3 4.6-1.8 5.4-4.6.8 2.8 2.8 4.3 5.4 4.6"/>
+              <path d="M15 17.5h1M20 17.5h1M16.6 22c.9.5 1.9.5 2.8 0"/>
+            </svg>
+            <span class="treatment-card__label">Anti-Aging &amp; Skin Rejuvenation</span>
+          </li>
+          <!-- DUPLICATE: card 4 and card 5 have the same title in the design mockup; confirm with the client which treatment card 5 should be -->
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M6 31c1.5-3.5 1.6-7.5 1-12.5C6.4 10.5 10 5 15 5s8.6 5.5 8 13.5c-.6 5-.5 9 1 12.5"/>
+              <path d="M15 9.5c-3.4 0-5.5 3-5.5 7 0 5 2.5 9.5 5.5 9.5s5.5-4.5 5.5-9.5c0-4-2.1-7-5.5-7Z"/>
+              <path d="M9.6 14.5c2.6-.3 4.6-1.8 5.4-4.6.8 2.8 2.8 4.3 5.4 4.6"/>
+              <path d="M12 17.5h1M17 17.5h1M13.6 22c.9.5 1.9.5 2.8 0"/>
+              <path d="M29.5 4c.4 2.6 1.9 4.1 4.5 4.5-2.6.4-4.1 1.9-4.5 4.5-.4-2.6-1.9-4.1-4.5-4.5 2.6-.4 4.1-1.9 4.5-4.5Z"/>
+            </svg>
+            <span class="treatment-card__label">Anti-Aging &amp; Skin Rejuvenation</span>
+          </li>
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M17 31v-4h2.5a2 2 0 0 0 2-2v-3l2-.6-2-4.4C21.5 10 17.5 6 12.5 6S4 10 4 15.5c0 3.8 1.6 6.4 3.5 8V31"/>
+              <path d="M6.5 13c2.6-.6 4.6-2.6 5.3-5.5M10.5 14.5c2.6-1 4.3-3.2 4.8-6.2"/>
+              <path d="M23 15l8-8M25.5 17.5l8-8M22 14l4.5 4.5M29.5 6.5l4 4M31.5 8.5 34 6M22.5 18 20 20.5"/>
+            </svg>
+            <span class="treatment-card__label">PRP &amp; Hair Therapy</span>
+          </li>
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M18 5c-5 0-8 4.2-8 10 0 7 3.6 15.5 8 15.5s8-8.5 8-15.5C26 9.2 23 5 18 5Z"/>
+              <path d="M14.5 14.5H16M20 14.5h1.5M16 23c1.2.8 2.8.8 4 0"/>
+              <path d="M6 30v-6M4 26l2-2 2 2M30 30v-6M28 26l2-2 2 2"/>
+            </svg>
+            <span class="treatment-card__label">Skin Tightening &amp; Rejuvenation</span>
+          </li>
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M9 23.5 20 12.5l4 4-11 11Z"/>
+              <path d="M5 31l6-6M13 19.5l1.5 1.5M16 16.5l1.5 1.5M18.5 10.5l7 7M22 14.5l5-5M24.5 7l5 5"/>
+            </svg>
+            <span class="treatment-card__label">Botox &amp; Dermal Fillers</span>
+          </li>
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M10 17.5h14V30a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2Z"/>
+              <path d="M13 17.5V14h8v3.5M14.5 14V8.5a2.5 2.5 0 0 1 5 0V14M10 22.5h14"/>
+              <path d="M29.5 9c-1.3 1.7-2 2.9-2 3.9a2 2 0 0 0 4 0c0-1-.7-2.2-2-3.9Z"/>
+            </svg>
+            <span class="treatment-card__label">Treatments for Health Supplements</span>
+          </li>
+          <li class="treatment-card reveal">
+            <svg class="treatment-card__icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+              <path d="M16 5c-5 0-8 4.2-8 10 0 7 3.6 15.5 8 15.5s8-8.5 8-15.5C24 9.2 21 5 16 5Z"/>
+              <path d="M12.5 14.5H14M18 14.5h1.5M14 23c1.2.8 2.8.8 4 0"/>
+              <path d="M26 13c0-4.5 2.8-7.5 7.5-8 .3 4.7-2.5 7.8-7.5 8ZM26 13l4-4.5"/>
+            </svg>
+            <span class="treatment-card__label">Facial &amp; Skin Treatments</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- SECTION 6: Our Common Concerns -->
+    <section class="concerns" id="concerns" aria-labelledby="concerns-title">
+      <div class="container">
+        <h2 class="section-title section-title--lines" id="concerns-title">Our Common Concerns</h2>
+
+        <!-- IMAGES: the supplied concern images are ~120×63px (cropped from the design mockup); replace with high-resolution photos before launch -->
+        <ul class="concerns__grid">
+          <li class="concern-card reveal">
+            <div class="concern-card__media">
+              <img src="assets/common_concerns/hair-fall-and-thinning.png" alt="Top of a woman's head showing the hair parting" width="119" height="63" loading="lazy" decoding="async">
+            </div>
+            <p class="concern-card__caption"><span>Hair Fall Treatment</span></p>
+          </li>
+          <li class="concern-card reveal" style="--pos: 35% 50%">
+            <div class="concern-card__media">
+              <img src="assets/common_concerns/pigmentation-and-uneven-tone.png" alt="Close-up of a cheek with pigmentation and uneven skin tone" width="127" height="63" loading="lazy" decoding="async">
+            </div>
+            <p class="concern-card__caption"><span>Fairness&nbsp;&amp; Pigmentation</span></p>
+          </li>
+          <li class="concern-card reveal">
+            <div class="concern-card__media">
+              <img src="assets/common_concerns/fine-lines-and-wrinkles.png" alt="Close-up of an eye with fine lines on the surrounding skin" width="119" height="63" loading="lazy" decoding="async">
+            </div>
+            <p class="concern-card__caption"><span>Anti-Aging</span></p>
+          </li>
+          <li class="concern-card reveal">
+            <div class="concern-card__media is-placeholder">
+              <!-- CONCERN IMAGE (Laser Hair Reduction): add the file, uncomment this img, remove .is-placeholder -->
+              <!-- <img src="assets/common_concerns/laser-hair-reduction.png" alt="[Describe what the photo shows]" loading="lazy" decoding="async"> -->
+            </div>
+            <p class="concern-card__caption"><span>Laser Hair Reduction</span></p>
+          </li>
+          <li class="concern-card reveal" style="--pos: 35% 50%">
+            <div class="concern-card__media">
+              <img src="assets/common_concerns/acne-marks-and-scars.png" alt="Close-up of a cheek with faint acne marks and scarring" width="121" height="63" loading="lazy" decoding="async">
+            </div>
+            <p class="concern-card__caption"><span>Acne&nbsp;&amp; Acne Scars</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Our Clinic Gallery -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 class="section-title" id="gallery-title">Our Clinic Gallery</h2>
+
+        <div class="gallery__strip reveal" tabindex="0" role="region" aria-label="Clinic gallery, scroll sideways for more photos" data-scroller>
+          <figure class="gallery__item reveal">
+            <img src="assets/images/image_7.jpeg" alt="Consultation room at Radiant Soul Clinic with a doctor's desk, chairs and framed certificates" width="1024" height="768" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="assets/images/image_1.jpeg" alt="Laser treatment room with a treatment bed and laser machine" width="4032" height="3024" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery__item gallery__item--narrow reveal">
+            <img src="assets/images/image_2.jpeg" alt="Cosderma diode laser machine in the main laser treatment room" width="4032" height="3024" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="assets/images/image_4.jpeg" alt="Facial treatment room with a bed and a facial machine with LED mask" width="1024" height="768" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="assets/images/image_6.jpeg" alt="Skincare product display shelf flanked by potted plants" width="1024" height="768" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION 8: Your Journey With Us -->
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <h2 class="section-title" id="journey-title">Your Journey With Us</h2>
+
+        <ol class="journey__steps">
+          <li class="journey-step reveal">
+            <div class="journey-step__visual" aria-hidden="true">
+              <span class="journey-step__num">1</span>
+              <span class="journey-step__bubble">
+                <svg class="journey-step__icon" viewBox="0 0 32 32" width="32" height="32" focusable="false">
+                  <rect x="5" y="7" width="22" height="20" rx="3"/>
+                  <path d="M5 13h22M11 4.5v5M21 4.5v5"/>
+                  <circle cx="11" cy="18" r=".5"/>
+                  <circle cx="16" cy="18" r=".5"/>
+                  <circle cx="21" cy="18" r=".5"/>
+                  <circle cx="11" cy="22.5" r=".5"/>
+                  <circle cx="16" cy="22.5" r=".5"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="journey-step__title"><span class="visually-hidden">Step 1: </span>Consultation</h3>
+            <p class="journey-step__caption">Share your concerns</p>
+          </li>
+          <li class="journey-step reveal">
+            <div class="journey-step__visual" aria-hidden="true">
+              <span class="journey-step__num">2</span>
+              <span class="journey-step__bubble">
+                <svg class="journey-step__icon" viewBox="0 0 32 32" width="32" height="32" focusable="false">
+                  <path d="M12 6H9.5A2.5 2.5 0 0 0 7 8.5v18A2.5 2.5 0 0 0 9.5 29h13a2.5 2.5 0 0 0 2.5-2.5v-18A2.5 2.5 0 0 0 22.5 6H20"/>
+                  <rect x="12" y="3.5" width="8" height="5" rx="1.5"/>
+                  <path d="m11 15 1.6 1.6 3.2-3.2M18.5 15H21M11 22l1.6 1.6 3.2-3.2M18.5 22H21"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="journey-step__title"><span class="visually-hidden">Step 2: </span>Assessment</h3>
+            <p class="journey-step__caption">Get a customised plan</p>
+          </li>
+          <li class="journey-step reveal">
+            <div class="journey-step__visual" aria-hidden="true">
+              <span class="journey-step__num">3</span>
+              <span class="journey-step__bubble">
+                <svg class="journey-step__icon" viewBox="0 0 32 32" width="32" height="32" focusable="false">
+                  <path d="M16 4.3l3.3 8 8.6.6-6.6 5.6 2 8.4-7.3-4.5-7.3 4.5 2-8.4-6.6-5.6 8.6-.6Z"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="journey-step__title"><span class="visually-hidden">Step 3: </span>Personalized Plan</h3>
+            <p class="journey-step__caption">Tailored to your needs</p>
+          </li>
+          <li class="journey-step reveal">
+            <div class="journey-step__visual" aria-hidden="true">
+              <span class="journey-step__num">4</span>
+              <span class="journey-step__bubble">
+                <svg class="journey-step__icon" viewBox="0 0 32 32" width="32" height="32" focusable="false">
+                  <circle cx="16" cy="16" r="12"/>
+                  <path d="M12 12.5v1.5M20 12.5v1.5M11.5 19c2.4 2.6 6.6 2.6 9 0"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="journey-step__title"><span class="visually-hidden">Step 4: </span>Follow-Up &amp; Aftercare</h3>
+            <p class="journey-step__caption">For lasting results</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 9: What Our Patients Say -->
+    <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <h2 class="section-title" id="testimonials-title">What Our Patients Say</h2>
+
+        <div class="reviews reveal" role="region" aria-roledescription="carousel" aria-label="Patient reviews" data-carousel>
+          <div class="reviews__viewport" data-carousel-viewport>
+            <ul class="reviews__track" aria-label="Review cards" data-carousel-track>
+              <li class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__text" id="review-1-text">
+                  <p>“Very good ambience, polite staff and good service. Our comfort was their utmost priority! And there were constant check ins during the service. Will definitely recommend a skin consultation here with Dr Hasina”</p>
+                </blockquote>
+                <button type="button" class="review-card__more" aria-expanded="false" aria-controls="review-1-text" hidden>Read more</button>
+                <div class="review-card__stars">
+                  <span class="visually-hidden">Rated 5 out of 5</span>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                </div>
+                <div class="review-card__author">
+                  <p class="review-card__name">Rakssha Bihani</p>
+                  <p class="review-card__source">Google review</p>
+                </div>
+              </li>
+              <li class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__text" id="review-2-text">
+                  <p>“I am visiting Radiant Soul clinic for almost a year and getting treatment under Dr. Hasina. I was having many open pores &amp; dull skin. With the help of Micro Needling &amp; PRP sessions my skin is lighter now. I’ve got a visible brightening effect &amp; pigmentation is also gone. Other than above services I have taken carbon laser as well as hydra facial as well based on situation and guided by Dr Hasina. No side effects. She is very knowledgeable &amp; easy to reach person. Thank you for the services. A must visit clinic for skin &amp; hair treatments.”</p>
+                </blockquote>
+                <button type="button" class="review-card__more" aria-expanded="false" aria-controls="review-2-text" hidden>Read more</button>
+                <div class="review-card__stars">
+                  <span class="visually-hidden">Rated 5 out of 5</span>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                </div>
+                <div class="review-card__author">
+                  <p class="review-card__name">Rima Das</p>
+                  <p class="review-card__source">Google review</p>
+                </div>
+              </li>
+              <li class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__text" id="review-3-text">
+                  <p>“The Magic is in the hands of Dr.Sk Hasina . Radiant soul clinic is an amazing place trust me”</p>
+                </blockquote>
+                <button type="button" class="review-card__more" aria-expanded="false" aria-controls="review-3-text" hidden>Read more</button>
+                <div class="review-card__stars">
+                  <span class="visually-hidden">Rated 5 out of 5</span>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                </div>
+                <div class="review-card__author">
+                  <p class="review-card__name">amar jalan</p>
+                  <p class="review-card__source">Google review</p>
+                </div>
+              </li>
+              <li class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__text" id="review-4-text">
+                  <p>“I had a beautiful experience with Radiant Soul Clinic their hydra facial was very relaxing my skin feels rejuvenated highly recommend ❤️”</p>
+                </blockquote>
+                <button type="button" class="review-card__more" aria-expanded="false" aria-controls="review-4-text" hidden>Read more</button>
+                <div class="review-card__stars">
+                  <span class="visually-hidden">Rated 5 out of 5</span>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                </div>
+                <div class="review-card__author">
+                  <p class="review-card__name">Samreen Naaz</p>
+                  <p class="review-card__source">Google review</p>
+                </div>
+              </li>
+              <li class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__text" id="review-5-text">
+                  <p>“Radiant soul is a great clinic<br>As my skin was dull but as i visit here radiant clinic for treatment my skin glow nd no pimple no pigmentation left anymore dr hasina mam is vry helpful nd well trained dr as i never met before Pls do visit mam clinic for your skin treatment<br>Thank you mam for glowing skin”</p>
+                </blockquote>
+                <button type="button" class="review-card__more" aria-expanded="false" aria-controls="review-5-text" hidden>Read more</button>
+                <div class="review-card__stars">
+                  <span class="visually-hidden">Rated 5 out of 5</span>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                </div>
+                <div class="review-card__author">
+                  <p class="review-card__name">saheban khan</p>
+                  <p class="review-card__source">Google review</p>
+                </div>
+              </li>
+              <li class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__text" id="review-6-text">
+                  <p>“Got laser hair reduction here and the service is very good. Overall experience was great. Dr. Hasina understands the issues and suggests treatments accordingly. Special mention to Sneha for always being super kind and helpful during the treatments.”</p>
+                </blockquote>
+                <button type="button" class="review-card__more" aria-expanded="false" aria-controls="review-6-text" hidden>Read more</button>
+                <div class="review-card__stars">
+                  <span class="visually-hidden">Rated 5 out of 5</span>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                </div>
+                <div class="review-card__author">
+                  <p class="review-card__name">Jassi Bhatia</p>
+                  <p class="review-card__source">Google review</p>
+                </div>
+              </li>
+              <li class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__text" id="review-7-text">
+                  <p>“I had an excellent experience at the clinic. Dr. Hasina is truly skilled and very professional when it comes to aesthetic treatments. The clinic environment is clean, welcoming, and well-maintained. Sangita Ma'am and the entire staff were extremely polite, courteous, and supportive throughout. Highly recommended!”</p>
+                </blockquote>
+                <button type="button" class="review-card__more" aria-expanded="false" aria-controls="review-7-text" hidden>Read more</button>
+                <div class="review-card__stars">
+                  <span class="visually-hidden">Rated 5 out of 5</span>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                  <svg class="star is-filled" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.6.9-4.8 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                </div>
+                <div class="review-card__author">
+                  <p class="review-card__name">Papiya Das</p>
+                  <p class="review-card__source">Google review</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reviews__controls" data-carousel-controls hidden>
+            <button type="button" class="reviews__btn" aria-label="Previous reviews" data-carousel-prev>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div class="reviews__dots" data-carousel-dots></div>
+            <button type="button" class="reviews__btn" aria-label="Next reviews" data-carousel-next>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION 11: FAQ and clinic contact -->
+    <section class="faq-contact" id="faq" aria-labelledby="faq-title">
+      <svg class="faq-contact__leaf faq-contact__leaf--left" viewBox="0 0 180 260" aria-hidden="true" focusable="false">
+        <path d="M150 256C122 205 98 140 90 8"/>
+        <path d="M140 230Q160 206 178 205Q166 232 140 230Z"/>
+        <path d="M125 195Q95 170 55 175Q85 201 125 195Z"/>
+        <path d="M112 160Q140 130 170 135Q146 165 112 160Z"/>
+        <path d="M102 125Q75 100 45 105Q70 131 102 125Z"/>
+        <path d="M95 90Q120 62 150 65Q128 95 95 90Z"/>
+        <path d="M92 55Q72 35 50 38Q66 60 92 55Z"/>
+        <path d="M125 195L80 181M112 160L150 141M102 125L64 110M95 90L130 72"/>
+      </svg>
+      <svg class="faq-contact__leaf faq-contact__leaf--right" viewBox="0 0 180 260" aria-hidden="true" focusable="false">
+        <path d="M150 256C122 205 98 140 90 8"/>
+        <path d="M140 230Q160 206 178 205Q166 232 140 230Z"/>
+        <path d="M125 195Q95 170 55 175Q85 201 125 195Z"/>
+        <path d="M112 160Q140 130 170 135Q146 165 112 160Z"/>
+        <path d="M102 125Q75 100 45 105Q70 131 102 125Z"/>
+        <path d="M95 90Q120 62 150 65Q128 95 95 90Z"/>
+        <path d="M92 55Q72 35 50 38Q66 60 92 55Z"/>
+        <path d="M125 195L80 181M112 160L150 141M102 125L64 110M95 90L130 72"/>
+      </svg>
+
+      <div class="container faq-contact__inner">
+        <div class="faq reveal">
+          <h2 class="faq__title" id="faq-title">Frequently Asked Questions</h2>
+
+          <div class="faq__list">
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__question">What happens at my first consultation?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__answer">
+                <p>Your dermatologist will examine your skin or scalp and ask when you first noticed the concern. Bring a list of products, medicines and treatments you’ve tried so you can discuss what helped and what to try next.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__question">Can treatment help with pimples and acne scars?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__answer">
+                <p>Yes. If you’re still getting pimples, the first step is usually to control the breakouts and help prevent new scars. Once your acne is under control, your dermatologist can suggest ways to make existing scars less noticeable.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__question">Can my hair grow back after hair fall?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__answer">
+                <p>It depends on the cause. Hair shed after an illness or childbirth may grow back on its own. If you’re noticing gradual thinning or bald patches, a scalp examination can help identify the cause and whether treatment is likely to help.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__question">How many sessions will I need, and when will I see results?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__answer">
+                <p>The timeline depends on the treatment. Acne scars may improve gradually over several sessions. For hair thinning treated with minoxidil, visible regrowth can take 6 to 12 months. Your dermatologist can explain when to expect changes and when to review progress.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__question">Will I need time off work after treatment?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__answer">
+                <p>That depends on the procedure. For example, some acne scar treatments can leave your skin swollen or discoloured for a few days. Before booking, ask when you can return to work and how to care for the treated area while it heals.</p>
+              </div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary class="faq-item__question">How much will my skin or hair treatment cost?<span class="faq-item__icon" aria-hidden="true"></span></summary>
+              <div class="faq-item__answer">
+                <p>The cost depends on the treatment plan and the number of visits you may need. At your consultation, ask for an estimate of the full cost, including any medicines, tests and follow-up visits.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="faq-contact__divider" aria-hidden="true"></div>
+
+        <div class="clinic-contact reveal" id="contact">
+          <div class="brand brand--contact">
+            <span class="brand__logo">
+              <img src="assets/images/brand/logo@256.png" srcset="assets/images/brand/logo@256.png 1x, assets/images/brand/logo.png 2x" alt="" width="256" height="256" loading="lazy">
+            </span>
+            <span class="brand__divider" aria-hidden="true"></span>
+            <span class="brand__text">
+              <span class="brand__name">Radiant Soul<br>Clinic</span>
+              <span class="brand__tagline">Skin • Hair • Aesthetics</span>
+            </span>
+          </div>
+
+          <address class="clinic-contact__details">
+            <ul class="clinic-contact__list">
+              <li>
+                <svg class="clinic-contact__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <!-- VERIFY: from design mockup, confirm with client -->
+                <span>23/10A, Block – J, New Alipore,<br>Kolkata – 700063</span>
+              </li>
+              <li>
+                <svg class="clinic-contact__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M21.5 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 3.7 2 2 0 0 1 3.6 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg>
+                <!-- VERIFY: from design mockup, confirm with client -->
+                <a href="tel:+919875643210">+91 98756 43210</a>
+              </li>
+              <li>
+                <svg class="clinic-contact__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m21.5 7-9.5 6L2.5 7"/></svg>
+                <!-- VERIFY: from design mockup, confirm with client -->
+                <a href="mailto:info@radiantsoul.co.in">info@radiantsoul.co.in</a>
+              </li>
+            </ul>
+          </address>
+
+          <ul class="clinic-contact__social">
+            <li>
+              <a href="https://www.facebook.com/Radiantsoulclinic" target="_blank" rel="noopener" aria-label="Radiant Soul Clinic on Facebook">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path class="is-fill" d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3.3h2.8v8.2h3.4Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/radiantsoul.clinic" target="_blank" rel="noopener" aria-label="Radiant Soul Clinic on Instagram">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect class="is-stroke" x="3.5" y="3.5" width="17" height="17" rx="5"/><circle class="is-stroke" cx="12" cy="12" r="4"/><circle class="is-fill" cx="17.2" cy="6.8" r="1.1"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens at my first consultation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your dermatologist will examine your skin or scalp and ask when you first noticed the concern. Bring a list of products, medicines and treatments you’ve tried so you can discuss what helped and what to try next."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can treatment help with pimples and acne scars?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If you’re still getting pimples, the first step is usually to control the breakouts and help prevent new scars. Once your acne is under control, your dermatologist can suggest ways to make existing scars less noticeable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can my hair grow back after hair fall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the cause. Hair shed after an illness or childbirth may grow back on its own. If you’re noticing gradual thinning or bald patches, a scalp examination can help identify the cause and whether treatment is likely to help."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many sessions will I need, and when will I see results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The timeline depends on the treatment. Acne scars may improve gradually over several sessions. For hair thinning treated with minoxidil, visible regrowth can take 6 to 12 months. Your dermatologist can explain when to expect changes and when to review progress."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I need time off work after treatment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That depends on the procedure. For example, some acne scar treatments can leave your skin swollen or discoloured for a few days. Before booking, ask when you can return to work and how to care for the treated area while it heals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much will my skin or hair treatment cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The cost depends on the treatment plan and the number of visits you may need. At your consultation, ask for an estimate of the full cost, including any medicines, tests and follow-up visits."
+            }
+          }
+        ]
+      }
+      </script>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER BAR ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__spacer" aria-hidden="true"></div>
+      <p class="site-footer__copy">© 2026 Radiant Soul Clinic. All Rights Reserved.</p>
+      <!-- <nav class="site-footer__links" aria-label="Legal">
+        <a href="#">Privacy Policy</a>
+        <span class="site-footer__sep" aria-hidden="true"></span>
+        <a href="#">Terms &amp; Conditions</a>
+      </nav> -->
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
