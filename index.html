@@ -45,12 +45,15 @@
   </div>
 
   <main id="main">
+    <!-- Hero band: hero + benefits strip fill the first screen -->
+    <div class="hero-band">
     <!-- SECTION 1: Hero (header sits visually inside the hero) -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero__inner">
         <div class="hero__content">
-          <p class="eyebrow eyebrow--line hero__eyebrow">Look Radiant. Feel Confident.</p>
-          <h1 class="hero__title" id="hero-title">Expert Skin, Hair &amp; Aesthetic Care in Kolkata</h1>
+          <p class="eyebrow eyebrow--line hero__eyebrow"><svg class="hero__eyebrow-sparkle" viewBox="0 0 24 24" width="10" height="10" aria-hidden="true" focusable="false"><path d="M12 0C12.7 7.3 16.7 11.3 24 12C16.7 12.7 12.7 16.7 12 24C11.3 16.7 7.3 12.7 0 12C7.3 11.3 11.3 7.3 12 0Z"/></svg>Look Radiant. Feel Confident.</p>
+          <h1 class="hero__title" id="hero-title">Expert Skin, Hair &amp; <em class="hero__title-accent">Aesthetic Care</em> in Kolkata</h1>
+          <span class="hero__rule" aria-hidden="true"></span>
           <p class="hero__text">Personalized, medically supervised care designed to bring out your natural beauty.</p>
           <div class="hero__actions">
             <a href="#book" class="btn btn--primary">Book an Appointment <span aria-hidden="true">→</span></a>
@@ -59,10 +62,16 @@
         </div>
       </div>
 
-      <div class="hero__arc" aria-hidden="true"></div>
-      <div class="hero__media is-placeholder">
-        <!-- HERO IMAGE: add assets/images/hero.jpg, uncomment this img, and remove the .is-placeholder class from .hero__media -->
-        <!-- <img src="assets/images/hero.jpg" alt="Doctor examining a patient's skin at Radiant Soul Clinic" width="1600" height="1200" fetchpriority="high" decoding="async"> -->
+      <div class="hero__arc" aria-hidden="true">
+        <svg class="hero__arc-sparkle hero__arc-sparkle--1" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 0C12.7 7.3 16.7 11.3 24 12C16.7 12.7 12.7 16.7 12 24C11.3 16.7 7.3 12.7 0 12C7.3 11.3 11.3 7.3 12 0Z"/></svg>
+        <svg class="hero__arc-sparkle hero__arc-sparkle--2" viewBox="0 0 24 24" width="10" height="10" aria-hidden="true" focusable="false"><path d="M12 0C12.7 7.3 16.7 11.3 24 12C16.7 12.7 12.7 16.7 12 24C11.3 16.7 7.3 12.7 0 12C7.3 11.3 11.3 7.3 12 0Z"/></svg>
+        <svg class="hero__arc-sparkle hero__arc-sparkle--3" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M12 0C12.7 7.3 16.7 11.3 24 12C16.7 12.7 12.7 16.7 12 24C11.3 16.7 7.3 12.7 0 12C7.3 11.3 11.3 7.3 12 0Z"/></svg>
+      </div>
+      <div class="hero__media">
+        <picture>
+          <source type="image/webp" srcset="assets/images/hero/hero-640.webp 640w, assets/images/hero/hero-960.webp 960w, assets/images/hero/hero.webp 1448w" sizes="(max-width: 767.98px) 100vw, (max-width: 1023.98px) 67vw, (max-width: 1279.98px) 75vw, min(58vw, 960px)">
+          <img src="assets/images/hero/hero.jpg" alt="Doctor consulting a patient at Radiant Soul Clinic" width="1448" height="1086" fetchpriority="high" decoding="async">
+        </picture>
       </div>
     </section>
 
@@ -102,6 +111,7 @@
         </ul>
       </div>
     </section>
+    </div>
     <!-- SECTION 10: Book Your Appointment Today (placed after the hero band) -->
     <section class="booking" id="book" aria-labelledby="booking-title">
       <div class="container">
@@ -392,10 +402,12 @@
             </div>
             <p class="concern-card__caption"><span>Anti-Aging</span></p>
           </li>
-          <li class="concern-card reveal">
-            <div class="concern-card__media is-placeholder">
-              <!-- CONCERN IMAGE (Laser Hair Reduction): add the file, uncomment this img, remove .is-placeholder -->
-              <!-- <img src="assets/common_concerns/laser-hair-reduction.png" alt="[Describe what the photo shows]" loading="lazy" decoding="async"> -->
+          <li class="concern-card reveal" style="--pos: 58% 50%">
+            <div class="concern-card__media">
+              <picture>
+                <source type="image/webp" srcset="assets/common_concerns/laser-hair-reduction.webp">
+                <img src="assets/common_concerns/laser-hair-reduction.jpg" alt="Laser hair reduction treatment on the chin and jawline" width="800" height="421" loading="lazy" decoding="async">
+              </picture>
             </div>
             <p class="concern-card__caption"><span>Laser Hair Reduction</span></p>
           </li>

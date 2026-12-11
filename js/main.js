@@ -555,48 +555,59 @@ const BOOKING_ENDPOINT = ''; // Google Apps Script web app URL — paste here to
     });
   };
 
-  /* In-page links to #book: smooth scroll (instant with reduced motion),
-     landing under the header via scroll-margin-top, then focus Name
-     without a second jump. Not on page load. */
-  const initBookLinks = () => {
-    const target = document.getElementById('book');
-    if (!target) return;
+  /* In-page links to #book and #treatments: smooth scroll (instant with
+     reduced motion), landing under the header via scroll-margin-top, then
+     focus without a second jump. Not on page load. */
+  const initSectionLinks = () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    const focusName = () => {
-      const nameField = target.querySelector('#booking-name');
-      if (nameField) nameField.focus({ preventScroll: true });
+    const destinations = {
+      '#book': () => document.querySelector('#book #booking-name'),
+      '#treatments': () => {
+        const heading = document.getElementById('treatments-title');
+        if (heading && !heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+        return heading;
+      },
     };
 
-    document.querySelectorAll('a[href="#book"]').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        if (window.location.hash !== '#book') history.pushState(null, '', '#book');
+    Object.entries(destinations).forEach(([hash, getFocusTarget]) => {
+      const target = document.querySelector(hash);
+      if (!target) return;
 
-        if (reduceMotion.matches) {
-          target.scrollIntoView({ behavior: 'auto', block: 'start' });
-          focusName();
-          return;
-        }
+      const focusTarget = () => {
+        const element = getFocusTarget();
+        if (element) element.focus({ preventScroll: true });
+      };
 
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        /* Focus once scrolling stops; a timer covers browsers without scrollend */
-        let isDone = false;
-        const finish = () => {
-          if (isDone) return;
-          isDone = true;
-          window.removeEventListener('scrollend', finish);
-          focusName();
-        };
-        window.addEventListener('scrollend', finish, { once: true });
-        window.setTimeout(finish, 1200);
+      document.querySelectorAll(`a[href="${hash}"]`).forEach((link) => {
+        link.addEventListener('click', (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (window.location.hash !== hash) history.pushState(null, '', hash);
+
+          if (reduceMotion.matches) {
+            target.scrollIntoView({ behavior: 'auto', block: 'start' });
+            focusTarget();
+            return;
+          }
+
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          /* Focus once scrolling stops; a timer covers browsers without scrollend */
+          let isDone = false;
+          const finish = () => {
+            if (isDone) return;
+            isDone = true;
+            window.removeEventListener('scrollend', finish);
+            focusTarget();
+          };
+          window.addEventListener('scrollend', finish, { once: true });
+          window.setTimeout(finish, 1200);
+        });
       });
     });
   };
 
   initHeaderScroll();
-  initBookLinks();
+  initSectionLinks();
   initReveal();
   initScrollers();
   initCarousels();

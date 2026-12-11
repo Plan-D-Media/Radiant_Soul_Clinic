@@ -6,9 +6,14 @@ assets/videos/
 assets/Google_Reviews/
 assets/Logo/
 brand-assets/
+# Hero photo originals (incl. new_hero_image.png); the page uses the
+# optimised copies in assets/images/hero/, which must stay deployed
 Doctor examining patient under ring lamp.png
+assets/hero_section_image/
 
 # Concern images no longer on the page
+# (and the laser original; the page uses laser-hair-reduction.webp/.jpg)
+assets/common_concerns/Laser hair reduction.png
 assets/common_concerns/body-contouring.png
 assets/common_concerns/dark-circles-and-under-eyes.png
 
