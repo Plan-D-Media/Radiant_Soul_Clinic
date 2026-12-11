@@ -1,0 +1,32 @@
+# Files the live site never loads (checked against index.html, css/style.css,
+# js/main.js and site.webmanifest). Remove a line here if a file gets used.
+
+# Source material, not served
+assets/videos/
+assets/Google_Reviews/
+assets/Logo/
+brand-assets/
+Doctor examining patient under ring lamp.png
+
+# Concern images no longer on the page
+assets/common_concerns/body-contouring.png
+assets/common_concerns/dark-circles-and-under-eyes.png
+
+# Unused photo crops
+assets/images/image_3.jpeg
+assets/images/image_8.jpeg
+assets/images/image_9.jpeg
+assets/images/image_11.jpeg
+assets/images/image_12jpeg.jpeg
+assets/images/image_13.jpeg
+assets/images/image_14.jpeg
+
+# Repo, OS and local files
+.git
+.DS_Store
+Thumbs.db
+*.md
+node_modules/
+.claude/
+*.log
+*.tmp
