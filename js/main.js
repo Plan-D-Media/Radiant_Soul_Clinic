@@ -1,8 +1,9 @@
 /* Radiant Soul Clinic: main script */
 
-const BOOKING_ENDPOINT = ''; // Google Apps Script web app URL — paste here to go live
-// The Apps Script / sheet must accept these POST fields: name, phone, concern, concern_duration,
-// page_url, submitted_at, utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, fbclid
+const BOOKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwxOPVc93z7fnLbGbJjiCt98kSn61J39Op1ff0A1SHwYQ2D1FMVHppgeJvMCtp0gxuS/exec'; // Google Apps Script web app
+// The Apps Script / sheet accepts exactly these POST fields: name, phone, concern, concern_duration,
+// page_url, submitted_at, utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, fbclid,
+// website (honeypot). It always replies with JSON: {"ok":true} or {"ok":false,"error":"invalid"|"server"}.
 
 (() => {
   'use strict';
@@ -437,6 +438,7 @@ const BOOKING_ENDPOINT = ''; // Google Apps Script web app URL — paste here to
     const alertBox = form.querySelector('.booking-form__alert');
     const submitLabel = submitButton.innerHTML;
     const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+    const REQUEST_TIMEOUT = 15000;
     let hasTriedSubmit = false;
 
     /* Indian mobile: 10 digits starting 6–9, optional +91 / 91 / 0 prefix */
@@ -502,6 +504,7 @@ const BOOKING_ENDPOINT = ''; // Google Apps Script web app URL — paste here to
         concern_duration: fields.duration.value,
         page_url: window.location.href,
         submitted_at: new Date().toISOString(),
+        website: fields.honeypot ? fields.honeypot.value : '',
       });
       UTM_KEYS.forEach((key) => payload.append(key, query.get(key) || ''));
       return payload;
@@ -544,13 +547,31 @@ const BOOKING_ENDPOINT = ''; // Google Apps Script web app URL — paste here to
         return;
       }
 
+      /* The button stays disabled for the whole request, so a second
+         submit can't fire while the first one is in flight. */
       setSending(true);
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
       try {
-        const response = await fetch(BOOKING_ENDPOINT, { method: 'POST', body: buildPayload() });
+        /* A URLSearchParams body with no custom headers is a simple request,
+           so there is no CORS preflight. Apps Script answers with a 302 that
+           fetch follows to the JSON; the response stays readable (no no-cors). */
+        const response = await fetch(BOOKING_ENDPOINT, {
+          method: 'POST',
+          body: buildPayload(),
+          signal: controller.signal,
+        });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const result = await response.json();
+        if (!result || result.ok !== true) throw new Error(`Rejected: ${(result && result.error) || 'unknown'}`);
         showSuccess(fields.concern.value, fields.duration.value);
       } catch (error) {
+        /* Network failure, timeout, non-OK response, unparseable body or
+           ok:false: the visitor sees the error, keeps what they typed and
+           can try again. */
         showFailure();
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     });
   };
