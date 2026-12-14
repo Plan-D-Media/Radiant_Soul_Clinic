@@ -11,10 +11,23 @@ brand-assets/
 Doctor examining patient under ring lamp.png
 assets/hero_section_image/
 
-# Concern images no longer on the page
-# (and the laser original; the page uses laser-hair-reduction.webp/.jpg)
+# Concern images no longer on the page, and concern originals (the page
+# uses the 800px .webp/.jpg copies, which must stay deployed).
 assets/common_concerns/Laser hair reduction.png
+assets/common_concerns/Anti-Aging.png
+assets/common_concerns/Body-Contouring(1).png
+assets/common_concerns/Fairness-Pigmentation.png
+assets/common_concerns/MediFacials.png
+assets/common_concerns/Weight-Loss.png
+assets/common_concerns/pigmentation-and-uneven-tone.png
+assets/common_concerns/fine-lines-and-wrinkles.png
 assets/common_concerns/dark-circles-and-under-eyes.png
+assets/common_concerns/Acne.png
+assets/common_concerns/HairFall treatment.png
+assets/common_concerns/HIFU-treatment.png
+assets/common_concerns/acne-marks-and-scars.png
+assets/common_concerns/hair-fall-and-thinning.png
+assets/common_concerns/body-contouring.png
 
 # Unused photo crops
 assets/images/image_3.jpeg
