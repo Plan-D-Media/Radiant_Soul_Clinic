@@ -627,8 +627,36 @@ const BOOKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwxOPVc93z7fnL
     });
   };
 
+  /* Contact clicks for GTM/GA4: call_click (every tel: link), whatsapp_click
+     (every wa.me link) and directions_click (Get Directions). One delegated
+     listener, so links added later are covered too. Form tracking is separate. */
+  const initClickTracking = () => {
+    const getEventName = (link) => {
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('tel:')) return 'call_click';
+      if (/^https:\/\/wa\.me\//.test(href)) return 'whatsapp_click';
+      if (link.dataset.track === 'directions') return 'directions_click';
+      return '';
+    };
+
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+      const eventName = getEventName(link);
+      if (!eventName) return;
+      const section = link.closest('section[id], header, footer');
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        link_url: link.href,
+        click_location: section ? (section.id || section.tagName.toLowerCase()) : '',
+      });
+    });
+  };
+
   initHeaderScroll();
   initSectionLinks();
+  initClickTracking();
   initReveal();
   initScrollers();
   initCarousels();

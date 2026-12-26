@@ -6,12 +6,14 @@
 
 /* Tokens */
 :root {
-  --color-burgundy: #6A0F2C;
-  --color-burgundy-dark: #520A21;
-  --color-gold: #C9A24A;
-  --color-cream: #FBF1E6;
-  --color-cream-light: #FFF8F0;
-  --color-text: #2B2422;
+  /* Palette */
+  --color-ivory: #FBF8F3;      /* page background */
+  --color-beige: #F3EBE0;      /* alternate section background */
+  --color-sand: #E2D3BE;       /* borders, dividers */
+  --color-gold: #C9A45C;       /* buttons, icons, accents: always dark text on it */
+  --color-gold-deep: #8C6A2F;  /* links, hover states; text only on ivory/white (4.7:1+) */
+  --color-espresso: #2E2622;   /* headings, footer */
+  --color-text: #5A4E47;       /* body text */
   --color-white: #FFFFFF;
 
   --font-serif: "Playfair Display", Georgia, serif;
@@ -20,6 +22,8 @@
   --container: 1200px;
   --gutter: 24px;
   --radius-pill: 999px;
+  --radius: 4px;          /* cards, images, panels */
+  --radius-btn: 3px;
 
   --header-h: 96px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -49,9 +53,9 @@ html {
 body {
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.7;
   color: var(--color-text);
-  background: var(--color-cream);
+  background: var(--color-ivory);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -83,6 +87,10 @@ a {
   text-decoration: none;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 /* Layout */
 .container {
   width: 100%;
@@ -96,18 +104,39 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
-  padding: 12px 22px;
+  padding: 0 28px;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-btn);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 200ms var(--ease);
+  min-height: 48px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Inline icons inside buttons (Visit section) */
+.btn svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.btn svg.is-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn svg.is-fill {
+  fill: currentColor;
 }
 
 .btn > span[aria-hidden="true"] {
@@ -120,60 +149,102 @@ a {
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 3px;
 }
 
-.btn--primary {
-  background: var(--color-burgundy);
-  color: var(--color-white);
+/* Shared left-to-right fill on every button and button-style link.
+   The colour layer (::before) sits behind the label (z-index -1 inside the
+   button's own stacking context). On hover and keyboard focus it grows in
+   from the left; on exit it shrinks towards the right edge, so the original
+   colour also returns left to right. Labels and icons use currentColor, so they
+   change colour with it. Reduced motion: the global rule at the end of this
+   file removes the transitions, so colours switch instantly. */
+.btn,
+.reviews__btn,
+.visit__social a,
+.site-footer__whatsapp {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1), border-color 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.btn--primary:hover {
-  background: var(--color-burgundy-dark);
+.btn::before,
+.reviews__btn::before,
+.visit__social a::before,
+.site-footer__whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before,
+.reviews__btn:hover::before,
+.reviews__btn:focus-visible::before,
+.visit__social a:hover::before,
+.visit__social a:focus-visible::before,
+.site-footer__whatsapp:hover::before,
+.site-footer__whatsapp:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Primary: champagne gold, espresso text (6.3:1); hover: espresso, gold text.
+   Secondary: 1px espresso outline; hover: espresso, ivory text (14:1). */
+.btn--primary {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+.btn--primary::before {
+  background: var(--color-espresso);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  color: var(--color-gold);
 }
 
 .btn--outline {
   background: transparent;
-  color: var(--color-burgundy);
-  box-shadow: inset 0 0 0 1.5px var(--color-burgundy);
-  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+  color: var(--color-espresso);
+  box-shadow: inset 0 0 0 1px var(--color-espresso);
 }
 
-.btn--outline:hover {
-  background: var(--color-burgundy);
-  color: var(--color-white);
+.btn--outline::before {
+  background: var(--color-espresso);
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  color: var(--color-ivory);
 }
 
 @media (max-width: 399.98px) {
   .btn {
-    padding: 10px 16px;
-    font-size: 13px;
-    gap: 6px;
+    padding: 0 18px;
+    font-size: 12px;
+    gap: 8px;
   }
 }
 
 /* Eyebrow (shared section label) */
 .eyebrow {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #A8812F;
-}
-
-.eyebrow--line {
+  color: var(--color-gold-deep);
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.eyebrow--line::after {
-  content: "";
-  flex: 0 0 40px;
-  height: 1px;
-  background: var(--color-gold);
 }
 
 /* Section title (shared, centred H2) */
@@ -184,7 +255,8 @@ a {
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-  color: var(--color-burgundy);
+  color: var(--color-espresso);
+  letter-spacing: -0.01em;
 }
 
 .section-title--lines {
@@ -199,7 +271,7 @@ a {
   content: "";
   flex: 0 1 140px;
   height: 1px;
-  background: rgb(201 162 74 / 0.6);
+  background: rgb(201 164 92 / 0.6);
 }
 
 @media (max-width: 479.98px) {
@@ -232,10 +304,10 @@ a {
   top: 0;
   left: 0;
   right: 0;
-  background-color: rgb(255 248 240 / 0.95); /* --color-cream-light at 95% */
+  background-color: rgb(251 248 243 / 0.95); /* --color-ivory at 95% */
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  box-shadow: 0 2px 16px rgba(106, 15, 44, 0.08);
+  box-shadow: 0 2px 16px rgba(46, 38, 34, 0.08);
 }
 
 .site-header__inner {
@@ -254,7 +326,7 @@ a {
 }
 
 .brand:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 4px;
 }
 
@@ -287,19 +359,23 @@ a {
 
 .brand__name {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 27px;
   font-weight: 600;
-  line-height: 1.05;
-  color: var(--color-burgundy);
+  line-height: 1.1;
+  color: var(--color-espresso);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
 }
 
 .brand__tagline {
-  margin-top: 4px;
-  font-size: 12px;
+  margin-top: 6px;
+  font-size: 11px;
   line-height: 1.3;
-  letter-spacing: 0.02em;
-  color: var(--color-text);
+  letter-spacing: 0.18em;
+  color: var(--color-gold-deep);
   white-space: nowrap;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
 @media (max-width: 767.98px) {
@@ -314,24 +390,34 @@ a {
   }
 
   .brand__name {
-    font-size: 20px;
+    font-size: 21px;
   }
 
   .brand__tagline {
-    font-size: 11px;
+    font-size: 10.5px;
   }
 
-  /* On narrow phones the brand keeps its size and the CTA label wraps to
-     two lines only when space runs out (same label, never overflows). */
+  /* Phones: the brand keeps its size and the header button shows a short
+     one-line "Book Now" (no arrow) */
   .brand {
     flex-shrink: 0;
   }
 
   .site-header .btn {
-    flex-shrink: 1;
-    min-width: 0;
-    white-space: normal;
-    text-align: center;
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .site-header__cta-full,
+  .site-header .btn > span[aria-hidden="true"] {
+    display: none;
+  }
+
+  .site-header .site-header__cta-short {
+    display: inline;
   }
 }
 
@@ -354,36 +440,178 @@ a {
     font-size: 18px;
   }
 
+  /* Narrow phones: the descriptor tightens so the one-line name and the
+     header button both fit */
   .brand__tagline {
-    font-size: 10px;
-    letter-spacing: 0;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
   }
 }
 
 /* Main */
 #main {
-  background: var(--color-cream);
+  background: var(--color-ivory);
 }
 
 /* Footer */
 .site-footer {
-  background: var(--color-burgundy);
-  color: var(--color-white);
+  background: var(--color-espresso);
+  color: var(--color-ivory);
   font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
 }
 
 .site-footer__inner {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 24px;
-  padding-block: 28px;
+  display: flex;
+  padding-block: 22px;
+  justify-content: center;
+  border-top: 1px solid rgb(251 248 243 / 0.14);
 }
 
 .site-footer__copy {
   text-align: center;
+  color: rgb(251 248 243 / 0.8);
+}
+
+.site-footer__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding-block: 48px 36px;
+}
+
+.brand--footer .brand__logo {
+  width: 56px;
+  height: 56px;
+}
+
+.brand--footer .brand__divider {
+  height: 44px;
+}
+
+.brand--footer .brand__name {
+  font-size: 24px;
+  color: var(--color-ivory);
+}
+
+/* Champagne gold here: deep gold is only 3.1:1 on espresso. Full size at
+   every width (the footer has room). */
+.brand--footer .brand__tagline {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--color-gold);
+}
+
+/* Header button label variants: full label on tablet and desktop */
+.site-header__cta-short,
+.site-header__cta-icon {
+  display: none;
+}
+
+.site-header__cta-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Below 375px "Book Now" and the lockup no longer fit side by side (at
+   360px they would overlap by 15px): 40 x 40 calendar icon, accessible
+   name "Book an Appointment" */
+@media (max-width: 374.98px) {
+  .site-header .btn {
+    width: 40px;
+    min-height: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .site-header .site-header__cta-short {
+    display: none;
+  }
+
+  .site-header .site-header__cta-icon {
+    display: block;
+  }
+}
+
+.site-footer__contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  font-size: 15px;
+}
+
+.site-footer__contact li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-footer__contact a:not(.site-footer__whatsapp) {
+  color: var(--color-ivory);
+  text-underline-offset: 3px;
+  transition: color 200ms var(--ease);
+}
+
+.site-footer__contact a:not(.site-footer__whatsapp):hover {
+  color: var(--color-gold);
+  text-decoration: underline;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.site-footer__whatsapp {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  color: var(--color-gold);
+}
+
+.site-footer__whatsapp::before {
+  background: var(--color-gold);
+}
+
+.site-footer__whatsapp:hover,
+.site-footer__whatsapp:focus-visible {
+  color: var(--color-espresso);
+}
+
+.site-footer__whatsapp svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+@media (max-width: 767.98px) {
+  .site-footer__main {
+    flex-direction: column;
+    padding-block: 40px 28px;
+  }
+
+  .site-footer__contact {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .site-footer__inner {
+    text-align: center;
+  }
 }
 
 .site-footer__links {
@@ -393,13 +621,18 @@ a {
   gap: 10px;
 }
 
+.site-footer__copy span {
+  color: var(--color-gold);
+}
+
 .site-footer__links a {
-  color: var(--color-white);
+  color: var(--color-ivory);
   white-space: nowrap;
   text-underline-offset: 3px;
 }
 
 .site-footer__links a:hover {
+  color: var(--color-gold);
   text-decoration: underline;
 }
 
@@ -412,31 +645,15 @@ a {
 .site-footer__sep {
   width: 1px;
   height: 12px;
-  background: rgb(255 255 255 / 0.5);
+  background: rgb(251 248 243 / 0.5);
 }
 
 /* Below 1024px a centred copyright leaves too little room for the links
    on one line, so the bar stacks (copyright first, then links). */
 @media (max-width: 1023.98px) {
-  .site-footer__inner {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
-
-  .site-footer__spacer {
-    display: none;
-  }
 
   .site-footer__links {
     justify-content: center;
-  }
-}
-
-@media (max-width: 767.98px) {
-  .site-footer__inner {
-    padding-block: 22px;
   }
 }
 
@@ -472,10 +689,10 @@ a {
   min-height: 620px;
   background:
     /* warm gold glow behind the eyebrow, blush glow behind the paragraph/buttons */
-    radial-gradient(circle var(--glow-gold, 210px) at 14% 20%, rgb(243 226 191 / 0.4), rgb(243 226 191 / 0) 100%),
-    radial-gradient(circle var(--glow-blush, 260px) at 20% 78%, rgb(246 220 203 / 0.55), rgb(246 220 203 / 0) 100%),
-    radial-gradient(ellipse 520px 380px at 22% 55%, rgb(201 162 74 / 0.09), transparent 70%),
-    linear-gradient(90deg, var(--color-cream-light), var(--color-cream));
+    radial-gradient(circle var(--glow-gold, 210px) at 14% 20%, rgb(201 164 92 / 0.04), rgb(201 164 92 / 0) 100%),
+    radial-gradient(circle var(--glow-blush, 260px) at 20% 78%, rgb(243 235 224 / 0.7), rgb(243 235 224 / 0) 100%),
+    radial-gradient(ellipse 520px 380px at 22% 55%, rgb(201 164 92 / 0.05), transparent 70%),
+    linear-gradient(90deg, var(--color-white), var(--color-ivory));
 }
 
 /* Fine grain over the background and panel (under the text) */
@@ -500,7 +717,7 @@ a {
   z-index: 2;
   height: 24px;
   pointer-events: none;
-  background: linear-gradient(180deg, rgb(255 250 244 / 0), #FFFAF4);
+  background: linear-gradient(180deg, rgb(243 235 224 / 0), var(--color-beige));
 }
 
 /* Padding differs by exactly the header height, so the text block is
@@ -518,34 +735,57 @@ a {
   max-width: min(540px, calc(100vw - var(--media-w) * 0.88 - var(--content-left) - var(--text-gap)));
 }
 
-/* Hero eyebrow only: a deeper gold so the 13px label passes AA (4.6:1)
-   over the new gold glow; the shared .eyebrow gold is 3.2:1 */
-.hero__eyebrow {
-  color: #886826;
+/* Brand line: body text colour so it passes AA over the beige glow */
+
+/* Tagline: deep gold on ivory (4.7:1), small gold sparkle before it */
+.hero__tagline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-gold-deep);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 
-.hero__eyebrow-sparkle {
+.hero__tagline-sparkle {
   flex: none;
-  width: 10px;
-  height: 10px;
-  margin-right: -4px; /* 12px flex gap - 4px = 8px before the text */
+  width: 12px;
+  height: 12px;
   fill: var(--color-gold);
 }
 
+@media (max-width: 1279.98px) {
+  .hero__tagline {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero__tagline {
+    gap: 8px;
+    font-size: 13px;
+  }
+}
+
 .hero__title {
-  margin-top: 16px;
+  margin-top: 18px;
   font-family: var(--font-serif);
   font-size: clamp(2.25rem, 4.2vw, 3.5rem);
   font-weight: 600;
   line-height: 1.1;
-  color: var(--color-burgundy);
+  color: var(--color-espresso);
   text-wrap: balance;
+  letter-spacing: -0.015em;
 }
 
-/* Darker gold: 3.8:1 on the cream (passes the 3:1 large-text level) */
+/* Deep gold: 4.7:1 on ivory (passes AA at any size) */
 .hero__title-accent {
   font-style: italic;
-  color: #9A7426;
+  color: var(--color-gold-deep);
 }
 
 .hero__rule {
@@ -561,7 +801,7 @@ a {
   margin-top: 18px;
   font-size: 17px;
   line-height: 1.7;
-  color: rgb(43 36 34 / 0.85);
+  color: var(--color-text);
 }
 
 .hero__actions {
@@ -572,46 +812,6 @@ a {
 }
 
 /* Same treatment as the booking button */
-.hero__actions .btn--primary {
-  background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 100%);
-  box-shadow: 0 10px 24px rgba(106, 15, 44, 0.22);
-  transition: translate 200ms var(--ease), box-shadow 200ms var(--ease);
-}
-
-.hero__actions .btn--primary:hover {
-  background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 100%);
-  translate: 0 -2px;
-  box-shadow: 0 14px 30px rgba(106, 15, 44, 0.28);
-}
-
-.hero__actions .btn--primary:hover > span[aria-hidden="true"] {
-  transform: translateX(3px);
-}
-
-.hero__actions .btn--primary:active {
-  translate: 0 0;
-}
-
-.hero__actions .btn--outline {
-  background: rgb(255 255 255 / 0.55);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-.hero__actions .btn--outline:hover {
-  background: var(--color-burgundy);
-  color: var(--color-white);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__actions .btn--primary:hover {
-    translate: none;
-  }
-
-  .hero__actions .btn--primary:hover > span[aria-hidden="true"] {
-    transform: none;
-  }
-}
 
 /* Photo panel */
 .hero__media {
@@ -660,7 +860,7 @@ a {
   mask-composite: intersect;
 }
 
-/* Soft cream blend along the curved edge. Uses the same ellipse as the
+/* Soft ivory blend along the curved edge. Uses the same ellipse as the
    clip so the softening is even along the whole curve (~12% deep). */
 .hero__media::after {
   content: "";
@@ -668,7 +868,7 @@ a {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(88% 80% at 100% 50%, rgb(255 248 240 / 0) 86%, rgb(255 248 240 / 0.7) 100%);
+  background: radial-gradient(88% 80% at 100% 50%, rgb(251 248 243 / 0) 86%, rgb(251 248 243 / 0.7) 100%);
 }
 
 /* Gold arc: same ellipse as the clip, grown by 14px on every side.
@@ -704,7 +904,7 @@ a {
   top: calc(-30% - 32px);
   width: calc(176% + 64px);
   height: calc(160% + 64px);
-  border: 1px solid rgb(201 162 74 / 0.3);
+  border: 1px solid rgb(201 164 92 / 0.3);
   border-radius: 50%;
 }
 
@@ -738,7 +938,7 @@ a {
 
 /* Entrance */
 @keyframes hero-fade-up {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: none; }
 }
 
@@ -755,14 +955,15 @@ a {
   50%      { opacity: 1;   transform: scale(1); }
 }
 
-.hero__eyebrow,
+.hero__tagline,
 .hero__title,
 .hero__rule,
 .hero__text,
 .hero__actions {
-  animation: hero-fade-up 700ms var(--ease) both;
+  animation: hero-fade-up 600ms ease both;
 }
 
+.hero__tagline { animation-delay: 45ms; }
 .hero__title   { animation-delay: 90ms; }
 .hero__rule    { animation-delay: 135ms; }
 .hero__text    { animation-delay: 180ms; }
@@ -852,8 +1053,8 @@ a {
 
 /* Benefits */
 .benefits {
-  background: #FFFAF4;
-  border-block: 1px solid rgb(201 162 74 / 0.25);
+  background: var(--color-beige);
+  border-block: 1px solid var(--color-sand);
   padding: 26px 0;
 }
 
@@ -880,7 +1081,7 @@ a {
   width: 1px;
   height: 44px;
   transform: translateY(-50%);
-  background: rgb(201 162 74 / 0.5);
+  background: var(--color-sand);
 }
 
 .benefits__icon {
@@ -888,7 +1089,7 @@ a {
   width: 30px;
   height: 30px;
   fill: none;
-  stroke: var(--color-burgundy);
+  stroke: var(--color-gold);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -898,7 +1099,7 @@ a {
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1.35;
-  color: var(--color-text);
+  color: var(--color-espresso);
 }
 
 @media (max-width: 1023.98px) {
@@ -943,7 +1144,7 @@ a {
 
   position: relative;
   overflow-x: clip;
-  background: var(--color-cream);
+  background: var(--color-ivory);
   padding: 0 0 56px;
 }
 
@@ -974,10 +1175,10 @@ a {
   width: var(--about-inset-w);
   height: var(--about-inset-h);
   overflow: hidden;
-  border: 6px solid var(--color-cream);
-  border-radius: 18px;
-  background: var(--color-cream-light);
-  box-shadow: 0 16px 36px rgba(106, 15, 44, 0.15);
+  border: 4px solid var(--color-ivory);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  box-shadow: 0 12px 28px rgba(46, 38, 34, 0.1);
 }
 
 .about__inset img {
@@ -1002,7 +1203,7 @@ a {
   width: 720px;
   height: 560px;
   translate: 0 -50%;
-  background: radial-gradient(closest-side, #FFF8F0 0%, rgb(255 248 240 / 0.6) 55%, rgb(255 248 240 / 0) 100%);
+  background: radial-gradient(closest-side, var(--color-white) 0%, rgb(255 255 255 / 0.6) 55%, rgb(255 255 255 / 0) 100%);
 }
 
 /* Faint gold ring behind the top-right of the text, cut off by the right edge */
@@ -1012,7 +1213,7 @@ a {
   right: calc(var(--about-edge) - 230px);
   width: 460px;
   height: 460px;
-  border: 1px solid rgb(201 162 74 / 0.25);
+  border: 1px solid rgb(201 164 92 / 0.08);
   border-radius: 50%;
 }
 
@@ -1021,9 +1222,9 @@ a {
   height: 100%;
   min-height: var(--about-media-h);
   overflow: hidden;
-  border-radius: 0 24px 24px 0;
-  box-shadow: 0 10px 30px rgba(106, 15, 44, 0.08);
-  background: var(--color-cream-light);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: none;
+  background: var(--color-white);
 }
 
 .about__media img {
@@ -1036,7 +1237,7 @@ a {
 }
 
 .about__media.is-placeholder {
-  background: linear-gradient(160deg, #F3E3CF 0%, #E9D3B8 100%);
+  background: linear-gradient(160deg, var(--color-beige) 0%, var(--color-sand) 100%);
 }
 
 .about__content {
@@ -1054,8 +1255,9 @@ a {
   font-size: clamp(1.875rem, 3vw, 2.5rem);
   font-weight: 600;
   line-height: 1.15;
-  color: var(--color-burgundy);
+  color: var(--color-espresso);
   text-wrap: balance;
+  letter-spacing: -0.01em;
 }
 
 .about__rule {
@@ -1070,7 +1272,7 @@ a {
   max-width: 440px;
   margin-top: 16px;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--color-text);
 }
 
@@ -1127,7 +1329,7 @@ a {
   stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.35;
+  opacity: 0.08;
   pointer-events: none;
 }
 
@@ -1162,20 +1364,74 @@ a {
     padding-inline: var(--gutter);
   }
 
+  /* The photo's own 4:3 shape (about 240px tall at 375px, as before),
+     so the inset stays in proportion on wider phones */
   .about__media {
-    height: 240px;
+    height: auto;
     min-height: 0;
-    border-radius: 20px;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
   }
 
+  /* Small treatment-room photo over the large photo's bottom-right
+     corner, as on desktop: 42% wide, 3:4 portrait, 12px in from the right,
+     hanging 30% of its own height below the large photo */
   .about__inset {
-    display: none;
+    right: 12px;
+    bottom: 0;
+    width: 42%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-width: 5px;
+    translate: 0 30%;
+  }
+
+  /* Phones: label and heading first, then the photo, then the text,
+     list and button (the content box dissolves so its children can be
+     ordered around the photo) */
+  .about__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .about__content {
-    max-width: none;
+    display: contents;
+  }
+
+  /* Keep the text above the section's decorative glow (the content box
+     that used to lift it no longer forms a box here) */
+  .about__content > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .about__content > .eyebrow {
+    order: 1;
+  }
+
+  .about__title {
+    order: 2;
+  }
+
+  .about__rule {
+    order: 3;
+  }
+
+  /* Bottom margin clears the overhang (30% of the inset's height =
+     42% x 4/3 x 30% = 16.8% of the width); the paragraph adds 24px */
+  .about__visual {
+    order: 4;
     margin-top: 28px;
-    padding-block: 0;
+    margin-bottom: calc(16.8% + 12px);
+  }
+
+  .about__content > :not(.eyebrow, .about__title, .about__rule) {
+    order: 5;
+  }
+
+  .about__rule + .about__text {
+    margin-top: 24px;
   }
 
   .about__content .btn {
@@ -1187,10 +1443,10 @@ a {
    .js-reveal to <html>, so it stays visible without JS. */
 .js-reveal .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 500ms ease-out var(--reveal-delay, 0ms),
-    transform 500ms ease-out var(--reveal-delay, 0ms);
+    opacity 600ms ease var(--reveal-delay, 0ms),
+    transform 600ms ease var(--reveal-delay, 0ms);
 }
 
 .js-reveal .reveal.is-visible {
@@ -1212,7 +1468,7 @@ a {
 
 /* Expert */
 .expert {
-  padding: 0 0 64px;
+  padding: 56px 0 64px;
 }
 
 .expert__card {
@@ -1222,19 +1478,22 @@ a {
   isolation: isolate;
   display: grid;
   grid-template-columns: var(--expert-media-w) minmax(0, 1fr);
-  min-height: 300px;
+  /* Tall enough for either doctor's text, so both photo frames are the
+     same size (300 x 360 desktop, 240 x 360 tablet) */
+  min-height: 360px;
   overflow: hidden;
-  background: linear-gradient(120deg, #FFF8F0 0%, #FBEFE2 100%);
-  border: 1px solid rgb(201 162 74 / 0.2);
-  border-radius: 24px;
-  box-shadow: 0 12px 36px rgba(106, 15, 44, 0.07);
+  background: linear-gradient(120deg, var(--color-white) 0%, var(--color-ivory) 100%);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius);
+  box-shadow: none;
+  transition: box-shadow 300ms var(--ease);
 }
 
 .expert__media {
   position: relative;
   z-index: 1;
   min-height: 100%;
-  background: #EFE2D2;
+  background: var(--color-beige);
 }
 
 .expert__media img {
@@ -1246,8 +1505,23 @@ a {
   object-position: 50% 22%; /* face and upper body; crops the armchair */
 }
 
-.expert__media.is-placeholder {
-  background: linear-gradient(160deg, #F3E3CF 0%, #E9D3B8 100%);
+/* Dr. Neha Babaria: same frame as Dr. Hasina; her headshot is tighter,
+   so centre on face and shoulders */
+.expert__media--neha img {
+  object-position: 50% 30%;
+}
+
+.expert__header {
+  text-align: center;
+}
+
+.expert__header .eyebrow {
+  margin-bottom: 10px;
+}
+
+.expert__list {
+  display: grid;
+  gap: 24px;
 }
 
 /* Leaf sits behind the portrait; only its edge shows past the photo,
@@ -1264,7 +1538,7 @@ a {
   stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.25;
+  opacity: 0.08;
   pointer-events: none;
 }
 
@@ -1287,7 +1561,8 @@ a {
   font-size: clamp(1.875rem, 3vw, 2.5rem);
   font-weight: 600;
   line-height: 1.15;
-  color: var(--color-burgundy);
+  color: var(--color-espresso);
+  letter-spacing: -0.01em;
 }
 
 .expert__qualifications {
@@ -1305,7 +1580,7 @@ a {
   font-size: 15px;
   font-weight: 500;
   line-height: 1.5;
-  color: #A8812F;
+  color: var(--color-gold-deep);
 }
 
 .expert__role span + span::before {
@@ -1315,14 +1590,14 @@ a {
   height: 14px;
   margin-inline: 12px;
   vertical-align: -2px;
-  background: rgb(201 162 74 / 0.5);
+  background: rgb(201 164 92 / 0.5);
 }
 
 .expert__text {
   max-width: 480px;
   margin-top: 16px;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--color-text);
 }
 
@@ -1350,12 +1625,19 @@ a {
     min-height: 0;
   }
 
+  /* Same 4:5 frame for both doctors on phones */
   .expert__media {
-    height: 300px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
   }
 
   .expert__media img {
     object-position: 50% 20%;
+  }
+
+  .expert__media--neha img {
+    object-position: 50% 30%;
   }
 
   .expert__content {
@@ -1380,14 +1662,15 @@ a {
 
 /* Treatments */
 .treatments {
-  padding: 8px 0 72px;
+  padding: 64px 0 72px;
+  background: var(--color-beige);
 }
 
 .treatments__grid {
-  /* Exactly 5 per row on desktop: the cards share the full row width, so a
-     6th can never fit. With 9 cards that gives 5 + 4, and justify-content
-     centres the second row. The 0.5px trim absorbs sub-pixel rounding. */
-  --per-row: 5;
+  /* Exactly 6 per row on desktop: the cards share the full row width, so a
+     7th can never fit. With 12 cards that gives 6 + 6 (4 + 4 + 4 from
+     1024px to 1279px). The 0.5px trim absorbs sub-pixel rounding. */
+  --per-row: 6;
   --card-w: calc((100% - (var(--per-row) - 1) * 16px) / var(--per-row) - 0.5px);
 
   list-style: none;
@@ -1395,6 +1678,12 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
+}
+
+@media (max-width: 1279.98px) {
+  .treatments__grid {
+    --per-row: 4;
+  }
 }
 
 .treatment-card {
@@ -1406,27 +1695,26 @@ a {
   min-height: 130px;
   padding: 22px 14px 18px;
   text-align: center;
-  background: #FFFAF4;
-  border: 1px solid rgb(201 162 74 / 0.18);
-  border-radius: 16px;
-  box-shadow: 0 6px 18px rgba(106, 15, 44, 0.05);
-  transition: translate 200ms var(--ease), box-shadow 200ms var(--ease);
+  background: var(--color-white);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius);
+  box-shadow: none;
+  transition: box-shadow 300ms var(--ease);
+  position: relative;
 }
 
 /* Keep the hover transition when the card is also a .reveal element.
    The lift uses `translate` so it never fights the reveal's `transform`. */
 .js-reveal .treatment-card.reveal {
   transition:
-    opacity 500ms ease-out var(--reveal-delay, 0ms),
-    transform 500ms ease-out var(--reveal-delay, 0ms),
-    translate 200ms var(--ease),
-    box-shadow 200ms var(--ease);
+    opacity 600ms ease var(--reveal-delay, 0ms),
+    transform 600ms ease var(--reveal-delay, 0ms),
+    box-shadow 300ms var(--ease);
 }
 
 .treatment-card:hover,
 .treatment-card:focus-within {
-  translate: 0 -3px;
-  box-shadow: 0 12px 26px rgba(106, 15, 44, 0.09);
+  box-shadow: inset 0 2px 0 var(--color-gold), 0 10px 28px rgba(46, 38, 34, 0.06);
 }
 
 .treatment-card:nth-child(2)  { --reveal-delay: 50ms; }
@@ -1441,7 +1729,7 @@ a {
   width: 36px;
   height: 36px;
   fill: none;
-  stroke: var(--color-burgundy);
+  stroke: var(--color-gold);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1456,7 +1744,7 @@ a {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
-  color: var(--color-text);
+  color: var(--color-espresso);
 }
 
 @media (max-width: 1023.98px) {
@@ -1501,7 +1789,7 @@ a {
 
 /* Concerns */
 .concerns {
-  padding: 8px 0 64px;
+  padding: 64px 0;
 }
 
 .concerns .section-title {
@@ -1523,11 +1811,12 @@ a {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #FFFAF4;
-  border: 1px solid rgb(201 162 74 / 0.18);
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(106, 15, 44, 0.05);
-  transition: translate 200ms var(--ease), box-shadow 200ms var(--ease);
+  background: var(--color-white);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius);
+  box-shadow: none;
+  transition: box-shadow 300ms var(--ease);
+  position: relative;
 }
 
 /* Card 6 starts one track in, so the bottom row of four is centred */
@@ -1538,15 +1827,13 @@ a {
 /* Keep the hover transition alongside the reveal (lift uses `translate`) */
 .js-reveal .concern-card.reveal {
   transition:
-    opacity 500ms ease-out var(--reveal-delay, 0ms),
-    transform 500ms ease-out var(--reveal-delay, 0ms),
-    translate 200ms var(--ease),
-    box-shadow 200ms var(--ease);
+    opacity 600ms ease var(--reveal-delay, 0ms),
+    transform 600ms ease var(--reveal-delay, 0ms),
+    box-shadow 300ms var(--ease);
 }
 
 .concern-card:hover {
-  translate: 0 -3px;
-  box-shadow: 0 12px 26px rgba(106, 15, 44, 0.09);
+  box-shadow: 0 10px 28px rgba(46, 38, 34, 0.06);
 }
 
 .concern-card:nth-child(2) { --reveal-delay: 50ms; }
@@ -1559,7 +1846,7 @@ a {
 .concern-card__media {
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #EFE2D2;
+  background: var(--color-beige);
 }
 
 .concern-card__media img {
@@ -1586,7 +1873,7 @@ a {
   line-height: 1.35;
   text-align: center;
   text-wrap: balance;
-  color: var(--color-text);
+  color: var(--color-espresso);
 }
 
 /* Tablet: rows of 3, which the 9 cards fill exactly. */
@@ -1630,7 +1917,7 @@ a {
 
 /* Gallery */
 .gallery {
-  padding: 8px 0 72px;
+  padding: 64px 0 72px;
 }
 
 .gallery .section-title {
@@ -1648,9 +1935,9 @@ a {
 .gallery__item {
   height: var(--gallery-h);
   overflow: hidden;
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgba(106, 15, 44, 0.07);
-  background: #EFE2D2;
+  border-radius: var(--radius);
+  box-shadow: none;
+  background: var(--color-beige);
 }
 
 .gallery__item img {
@@ -1669,13 +1956,13 @@ a {
 }
 
 .gallery__item.is-placeholder {
-  background: linear-gradient(160deg, #F3E3CF 0%, #E9D3B8 100%);
+  background: linear-gradient(160deg, var(--color-beige) 0%, var(--color-sand) 100%);
 }
 
 .gallery__strip:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 4px;
-  border-radius: 16px;
+  border-radius: var(--radius);
 }
 
 .gallery__item:nth-child(2) { --reveal-delay: 60ms; }
@@ -1741,7 +2028,8 @@ a {
 
 /* Journey */
 .journey {
-  padding: 8px 0 64px;
+  padding: 64px 0;
+  background: var(--color-beige);
 }
 
 .journey .section-title {
@@ -1781,8 +2069,8 @@ a {
   height: 26px;
   margin-right: -6px; /* overlaps the bubble */
   border-radius: 50%;
-  background: var(--color-burgundy);
-  color: var(--color-white);
+  background: var(--color-gold);
+  color: var(--color-espresso);
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -1794,16 +2082,16 @@ a {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: #FFFAF4;
-  border: 1px solid rgb(201 162 74 / 0.25);
-  box-shadow: 0 8px 20px rgba(106, 15, 44, 0.07);
+  background: var(--color-white);
+  border: 1px solid var(--color-sand);
+  box-shadow: none;
 }
 
 .journey-step__icon {
   width: 32px;
   height: 32px;
   fill: none;
-  stroke: var(--color-burgundy);
+  stroke: var(--color-gold);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1814,14 +2102,14 @@ a {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--color-text);
+  color: var(--color-espresso);
 }
 
 .journey-step__caption {
   margin-top: 4px;
   font-size: 13.5px;
   line-height: 1.45;
-  color: rgb(43 36 34 / 0.75);
+  color: var(--color-text);
 }
 
 /* Gold arrow between steps, centred on the bubble row (bubble = 72px) */
@@ -1833,7 +2121,7 @@ a {
   width: 56px;
   height: 12px;
   transform: translate(-50%, -50%);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='12' viewBox='0 0 56 12' fill='none' stroke='%23C9A24A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h53M49 1.5 54.5 6 49 10.5'/%3E%3C/svg%3E") no-repeat center / contain;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='12' viewBox='0 0 56 12' fill='none' stroke='%23C9A45C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h53M49 1.5 54.5 6 49 10.5'/%3E%3C/svg%3E") no-repeat center / contain;
   pointer-events: none;
 }
 
@@ -1862,13 +2150,13 @@ a {
     width: 12px;
     height: 24px;
     transform: translateX(-50%);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='28' viewBox='0 0 12 28' fill='none' stroke='%23C9A24A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 1v25M1.5 21.5 6 27 10.5 21.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='28' viewBox='0 0 12 28' fill='none' stroke='%23C9A45C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 1v25M1.5 21.5 6 27 10.5 21.5'/%3E%3C/svg%3E");
   }
 }
 
 /* Testimonials */
 .testimonials {
-  padding: 8px 0 64px;
+  padding: 64px 0;
 }
 
 .testimonials .section-title {
@@ -1912,10 +2200,11 @@ a {
   flex-direction: column;
   align-items: flex-start;
   padding: 22px 22px 20px;
-  background: #FFFAF4;
-  border: 1px solid rgb(201 162 74 / 0.18);
-  border-radius: 16px;
-  box-shadow: 0 6px 18px rgba(106, 15, 44, 0.05);
+  background: var(--color-white);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius);
+  box-shadow: none;
+  transition: box-shadow 300ms var(--ease);
 }
 
 .review-card__quote {
@@ -1924,8 +2213,8 @@ a {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--color-burgundy);
-  color: var(--color-white);
+  background: var(--color-gold);
+  color: var(--color-espresso);
   font-family: var(--font-serif);
   font-size: 22px;
   line-height: 1;
@@ -1934,8 +2223,8 @@ a {
 
 .review-card__text {
   margin-top: 14px;
-  font-size: 14.5px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--color-text);
 }
 
@@ -1962,7 +2251,7 @@ a {
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
-  color: var(--color-burgundy);
+  color: var(--color-gold-deep);
   cursor: pointer;
 }
 
@@ -1972,7 +2261,7 @@ a {
 }
 
 .review-card__more:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -1989,13 +2278,13 @@ a {
   width: 16px;
   height: 16px;
   fill: none;
-  stroke: #E0A82E;
+  stroke: var(--color-gold);
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
 
 .review-card__stars .star.is-filled {
-  fill: #E0A82E;
+  fill: var(--color-gold);
 }
 
 .review-card__author {
@@ -2006,13 +2295,13 @@ a {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--color-text);
+  color: var(--color-espresso);
 }
 
 .review-card__source {
   font-size: 12.5px;
   line-height: 1.4;
-  color: rgb(43 36 34 / 0.65);
+  color: var(--color-text);
 }
 
 .reviews__controls {
@@ -2030,12 +2319,11 @@ a {
   height: 40px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-btn);
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--color-burgundy);
-  color: var(--color-burgundy);
+  box-shadow: inset 0 0 0 1px var(--color-espresso);
+  color: var(--color-espresso);
   cursor: pointer;
-  transition: background-color 200ms var(--ease), color 200ms var(--ease), opacity 200ms var(--ease);
 }
 
 .reviews__btn svg {
@@ -2046,16 +2334,19 @@ a {
   stroke-linejoin: round;
 }
 
-.reviews__btn:hover {
-  background: var(--color-burgundy);
-  color: var(--color-white);
+.reviews__btn::before {
+  background: var(--color-espresso);
+}
+
+.reviews__btn:hover,
+.reviews__btn:focus-visible {
+  color: var(--color-ivory);
 }
 
 .reviews__btn:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 3px;
 }
-
 
 .reviews__dots {
   display: flex;
@@ -2069,18 +2360,18 @@ a {
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background: rgb(201 162 74 / 0.35);
+  background: var(--color-sand);
   cursor: pointer;
   transition: width 200ms var(--ease), background-color 200ms var(--ease);
 }
 
 .reviews__dot[aria-current="true"] {
   width: 20px;
-  background: var(--color-burgundy);
+  background: var(--color-gold-deep);
 }
 
 .reviews__dot:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 3px;
 }
 
@@ -2128,12 +2419,10 @@ a {
   padding: 52px 56px;
   overflow: hidden;
   overflow: clip;
-  background:
-    radial-gradient(ellipse 46% 70% at 70% 50%, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0) 100%),
-    linear-gradient(135deg, #FFF6EC 0%, #F8E8D6 100%);
-  border: 1px solid rgb(201 162 74 / 0.2);
-  border-radius: 24px;
-  box-shadow: 0 18px 48px rgba(106, 15, 44, 0.1);
+  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-ivory) 100%);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius);
+  box-shadow: none;
 }
 
 /* Inner frame line: the second half of the double-frame effect.
@@ -2143,8 +2432,8 @@ a {
   position: absolute;
   z-index: -1;
   inset: var(--frame-inset);
-  border: 1px solid rgb(201 162 74 / 0.25);
-  border-radius: calc(24px - var(--frame-inset));
+  border: 1px solid var(--color-sand);
+  border-radius: 2px;
   pointer-events: none;
 }
 
@@ -2154,7 +2443,7 @@ a {
   align-self: center;
   width: 1px;
   height: 70%;
-  background: rgb(201 162 74 / 0.3);
+  background: rgb(201 164 92 / 0.3);
 }
 
 /* Faint ring cut off by the panel's top-right corner, behind the form */
@@ -2165,7 +2454,7 @@ a {
   right: -190px;
   width: 380px;
   height: 380px;
-  border: 1px solid rgb(201 162 74 / 0.2);
+  border: 1px solid rgb(201 164 92 / 0.08);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -2184,8 +2473,12 @@ a {
   stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.25;
+  opacity: 0.08;
   pointer-events: none;
+}
+
+.booking__eyebrow {
+  margin-bottom: 10px;
 }
 
 .booking__title {
@@ -2193,8 +2486,9 @@ a {
   font-size: clamp(1.75rem, 2.6vw, 2.25rem);
   font-weight: 600;
   line-height: 1.2;
-  color: var(--color-burgundy);
+  color: var(--color-espresso);
   text-wrap: balance;
+  letter-spacing: -0.01em;
 }
 
 .booking__rule {
@@ -2208,8 +2502,8 @@ a {
 .booking__text {
   max-width: 320px;
   margin-top: 12px;
-  font-size: 15.5px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--color-text);
 }
 
@@ -2232,7 +2526,7 @@ a {
   font-weight: 600;
   line-height: 1.4;
   text-align: left;
-  color: var(--color-text);
+  color: var(--color-espresso);
 }
 
 /* Control + its leading icon */
@@ -2249,7 +2543,7 @@ a {
   height: 18px;
   translate: 0 -50%;
   fill: none;
-  stroke: rgb(106 15 44 / 0.7);
+  stroke: var(--color-gold);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -2262,9 +2556,10 @@ a {
   height: 52px;
   padding: 0 14px 0 44px;
   background: var(--color-white);
-  border: 1px solid rgb(201 162 74 / 0.3);
-  border-radius: 12px;
-  box-shadow: inset 0 1px 2px rgba(106, 15, 44, 0.04);
+  /* Deep gold edge: 5:1 on white, so the field outline passes 3:1 */
+  border: 1px solid var(--color-gold-deep);
+  border-radius: var(--radius-btn);
+  box-shadow: inset 0 1px 2px rgba(46, 38, 34, 0.04);
   font-family: var(--font-sans);
   font-size: 14.5px;
   color: var(--color-text);
@@ -2272,18 +2567,18 @@ a {
 }
 
 .booking-form__control:hover:not(:focus):not(.is-invalid) {
-  border-color: rgb(201 162 74 / 0.55);
+  border-color: var(--color-espresso);
 }
 
 .booking-form__control::placeholder {
-  color: rgb(43 36 34 / 0.6);
+  color: var(--color-text);
   opacity: 1;
 }
 
 .booking-form__control:focus {
   outline: none;
-  border-color: var(--color-burgundy);
-  box-shadow: 0 0 0 3px rgb(201 162 74 / 0.25);
+  border-color: var(--color-gold-deep);
+  box-shadow: 0 0 0 3px rgb(201 164 92 / 0.35);
 }
 
 .booking-form__control.is-invalid {
@@ -2294,12 +2589,12 @@ a {
   box-shadow: 0 0 0 3px rgb(179 38 30 / 0.15);
 }
 
-/* Select: native control, custom burgundy chevron */
+/* Select: native control, custom deep gold chevron */
 .booking-form__select {
   padding-right: 40px;
   padding-left: 44px;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236A0F2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238C6A2F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   background-size: 16px;
@@ -2309,7 +2604,7 @@ a {
 
 /* Placeholder colour while the "Choose…" option is selected */
 .booking-form__select:has(option[value=""]:checked) {
-  color: rgb(43 36 34 / 0.6);
+  color: var(--color-text);
 }
 
 .booking-form__select option {
@@ -2339,43 +2634,28 @@ a {
 
 .booking-form__submit {
   width: 100%;
-  height: 54px;
-  border-radius: var(--radius-pill);
-  font-size: 15.5px;
-  font-weight: 600;
-  background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 100%);
-  box-shadow: 0 8px 20px rgba(106, 15, 44, 0.22);
-  transition: translate 200ms var(--ease), box-shadow 200ms var(--ease);
+  border-radius: var(--radius-btn);
+  background: var(--color-gold);
+  box-shadow: none;
+  min-height: 50px;
 }
 
-.booking-form__submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 100%);
-  translate: 0 -2px;
-  box-shadow: 0 12px 26px rgba(106, 15, 44, 0.28);
+/* No sweep while the form is sending */
+.booking-form__submit:disabled {
+  color: var(--color-espresso);
+}
+
+.booking-form__submit:disabled::before {
+  transform: scaleX(0);
 }
 
 .booking-form__submit:hover:not(:disabled) > span[aria-hidden="true"] {
   transform: translateX(3px);
 }
 
-.booking-form__submit:active:not(:disabled) {
-  translate: 0 0;
-  box-shadow: 0 6px 16px rgba(106, 15, 44, 0.22);
-}
-
 .booking-form__submit:disabled {
   cursor: progress;
   opacity: 0.8;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .booking-form__submit:hover:not(:disabled) {
-    translate: none;
-  }
-
-  .booking-form__submit:hover:not(:disabled) > span[aria-hidden="true"] {
-    transform: none;
-  }
 }
 
 .booking-form__note {
@@ -2385,7 +2665,7 @@ a {
   line-height: 1.5;
   text-align: center;
   text-wrap: balance;
-  color: rgb(43 36 34 / 0.7);
+  color: var(--color-text);
 }
 
 .booking-form__note-icon {
@@ -2424,7 +2704,7 @@ a {
   font-size: clamp(1.5rem, 2.2vw, 1.875rem);
   font-weight: 600;
   line-height: 1.2;
-  color: var(--color-burgundy);
+  color: var(--color-espresso);
 }
 
 .booking-success__text {
@@ -2492,20 +2772,14 @@ a {
 .faq-contact {
   position: relative;
   overflow-x: clip;
-  padding: 8px 0 64px;
+  padding: 64px 0;
+  background: var(--color-beige);
 }
 
 .faq-contact__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 58fr) 1px minmax(0, 42fr);
-  column-gap: 48px;
-  align-items: start;
-}
+  display: block;
 
-.faq-contact__divider {
-  align-self: stretch;
-  width: 1px;
-  background: rgb(201 162 74 / 0.45);
+  max-width: calc(820px + var(--gutter) * 2);
 }
 
 /* Corner leaves: always end 12px short of the container content */
@@ -2519,7 +2793,7 @@ a {
   stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.2;
+  opacity: 0.08;
   pointer-events: none;
 }
 
@@ -2539,21 +2813,23 @@ a {
 }
 
 .faq__title {
-  margin-bottom: 20px;
+  margin-bottom: 32px;
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-  color: var(--color-burgundy);
+  color: var(--color-espresso);
+  letter-spacing: -0.01em;
 }
 
 .faq-item {
   margin-bottom: 10px;
-  background: #FFFAF4;
-  border: 1px solid rgb(201 162 74 / 0.2);
-  border-radius: 10px;
+  background: var(--color-white);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius);
   interpolate-size: allow-keywords;
+  transition: box-shadow 300ms var(--ease);
 }
 
 .faq-item:last-child {
@@ -2570,10 +2846,10 @@ a {
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--color-text);
+  color: var(--color-espresso);
   list-style: none;
   cursor: pointer;
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 
 .faq-item__question::-webkit-details-marker {
@@ -2581,7 +2857,7 @@ a {
 }
 
 .faq-item__question:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 2px;
 }
 
@@ -2605,7 +2881,7 @@ a {
   width: 14px;
   height: 1.5px;
   border-radius: 1px;
-  background: var(--color-burgundy);
+  background: var(--color-gold-deep);
   transform: translate(-50%, -50%);
 }
 
@@ -2619,9 +2895,9 @@ a {
 
 .faq-item__answer {
   padding: 0 16px 14px;
-  font-size: 14px;
-  line-height: 1.65;
-  color: rgb(43 36 34 / 0.85);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text);
 }
 
 /* Smooth open/close where supported (::details-content); instant elsewhere */
@@ -2635,156 +2911,419 @@ a {
   block-size: auto;
 }
 
-/* Contact column */
-.brand--contact .brand__logo {
-  width: 56px;
-  height: 56px;
+/* Hover accent for cards: soft shadow + 2px gold top line.
+   Image cards draw the line with ::after so the photo can't cover it. */
+.tech-card:hover,
+.review-card:hover,
+.faq-item:hover {
+  box-shadow: inset 0 2px 0 var(--color-gold), 0 10px 28px rgba(46, 38, 34, 0.06);
 }
 
-.brand--contact .brand__divider {
-  height: 44px;
-  margin-inline: 14px;
+.expert__card:hover {
+  box-shadow: 0 10px 28px rgba(46, 38, 34, 0.06);
 }
 
-.brand--contact .brand__name {
-  font-size: 24px;
+.concern-card::after,
+.expert__card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-gold);
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+  pointer-events: none;
 }
 
-.brand--contact .brand__tagline {
-  font-size: 12px;
-  letter-spacing: 0.02em;
+.concern-card:hover::after,
+.expert__card:hover::after {
+  opacity: 1;
 }
 
-/* Second brand line, contact block only */
-.brand--contact .brand__promise {
-  margin-top: 6px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 14px;
-  line-height: 1.3;
-  color: #9A7426;
-}
-
-.clinic-contact {
-  --reveal-delay: 100ms;
-  display: flex;
-  flex-direction: column;
-}
-
-.clinic-contact__details {
-  margin-top: 22px;
-  font-style: normal;
-}
-
-.clinic-contact__list {
-  list-style: none;
-  display: grid;
-  gap: 14px;
-}
-
-.clinic-contact__list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 14.5px;
-  line-height: 1.5;
+/* Shared section subheading (under a centred .section-title) */
+.section-subtitle {
+  max-width: 660px;
+  margin: -16px auto 32px;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: balance;
   color: var(--color-text);
 }
 
-.clinic-contact__icon {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
+/* Technology & Equipment */
+.tech {
+  padding: 64px 0 72px;
+  background: var(--color-beige);
+}
+
+.tech__grid {
+  --per-row: 4;
+  --gap: 20px;
+
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.tech-card {
+  flex: 0 0 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row) - 0.5px);
+  display: flex;
+  flex-direction: column;
+  padding: 26px 22px 24px;
+  background: var(--color-white);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius);
+  box-shadow: none;
+  position: relative;
+  transition: box-shadow 300ms var(--ease);
+}
+
+.tech-card:nth-child(2) { --reveal-delay: 60ms; }
+.tech-card:nth-child(3) { --reveal-delay: 120ms; }
+.tech-card:nth-child(4) { --reveal-delay: 180ms; }
+.tech-card:nth-child(n+5) { --reveal-delay: 240ms; }
+
+.tech-card__icon {
+  width: 40px;
+  height: 40px;
   fill: none;
-  stroke: var(--color-burgundy);
+  stroke: var(--color-gold);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.clinic-contact__list a {
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-  text-underline-offset: 3px;
-  transition: color 150ms var(--ease);
+.tech-card__title {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-espresso);
 }
 
-.clinic-contact__list a:hover,
-.clinic-contact__list a:focus-visible {
-  color: var(--color-burgundy);
+.tech-card__text {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.tech__note {
+  max-width: 640px;
+  margin: 32px auto 0;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-text);
+}
+
+@media (max-width: 1023.98px) {
+  .tech__grid {
+    --per-row: 2;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .tech__grid {
+    --per-row: 1;
+    --gap: 14px;
+  }
+
+  .tech-card {
+    padding: 22px 20px;
+  }
+}
+
+/* Visit Radiant Soul Clinic */
+.visit {
+  padding: 72px 0;
+  background: var(--color-ivory);
+}
+
+.visit__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: stretch;
+}
+
+.visit__title {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-espresso);
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+.visit__rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 16px;
+  background: var(--color-gold);
+}
+
+.visit__text {
+  max-width: 480px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.visit__details {
+  align-self: center;
+}
+
+.visit__contact {
+  margin-top: 24px;
+  font-style: normal;
+}
+
+.visit__contact-list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.visit__contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-espresso);
+}
+
+.visit__contact-list a {
+  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
+  transition: color 200ms var(--ease);
+}
+
+.visit__contact-list a:hover {
+  color: var(--color-gold-deep);
   text-decoration: underline;
 }
 
-.clinic-contact__list a:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 2px;
+.visit__contact-list a:focus-visible,
+.visit__social a:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 3px;
   border-radius: 2px;
 }
 
-.clinic-contact__social {
+.visit__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.visit__social {
   list-style: none;
   display: flex;
   gap: 10px;
   margin-top: 24px;
 }
 
-.clinic-contact__social a {
+/* Thin outline icons: deep gold (4.7:1) so they read as links */
+.visit__social a {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-sand);
   border-radius: 50%;
-  background: var(--color-burgundy);
-  color: var(--color-white);
-  transition: background-color 200ms var(--ease), translate 200ms var(--ease);
+  color: var(--color-gold-deep);
 }
 
-.clinic-contact__social a:hover {
-  background: var(--color-burgundy-dark);
-  translate: 0 -2px;
+.visit__social a::before {
+  background: var(--color-gold);
 }
 
-.clinic-contact__social a:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 3px;
+.visit__social a:hover,
+.visit__social a:focus-visible {
+  border-color: var(--color-gold);
+  color: var(--color-espresso);
 }
 
-.clinic-contact__social svg {
+.visit__social svg {
   width: 18px;
   height: 18px;
 }
 
-.clinic-contact__social .is-fill {
+.visit__social .is-fill {
   fill: currentColor;
 }
 
-.clinic-contact__social .is-stroke {
+.visit__social .is-stroke {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.6;
+}
+
+.visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.visit__actions .btn {
+  min-height: 46px;
+}
+
+.visit__map {
+  --reveal-delay: 100ms;
+  overflow: hidden;
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius);
+  background: var(--color-ivory);
+  position: relative;
+  min-height: 380px;
+}
+
+.visit__map {
+  width: 100%;
+}
+
+.visit__map iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 @media (max-width: 1023.98px) {
-  .faq-contact__inner {
-    grid-template-columns: minmax(0, 55fr) 1px minmax(0, 45fr);
-    column-gap: 32px;
+  .visit__inner {
+    gap: 32px;
+  }
+
+}
+
+@media (max-width: 767.98px) {
+  .visit {
+    padding: 48px 0;
+  }
+
+  .visit__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visit__actions {
+    flex-direction: column;
+  }
+
+  .visit__actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+}
+
+/* Section rhythm: generous, consistent spacing */
+.booking,
+.about,
+.expert,
+.treatments,
+.concerns,
+.tech,
+.gallery,
+.journey,
+.testimonials,
+.faq-contact,
+.visit {
+  padding-block: 112px;
+}
+
+/* Hairline between neighbouring sections on the same background */
+.expert {
+  position: relative;
+}
+
+.about::before,
+.expert::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(var(--container), 100% - var(--gutter) * 2);
+  height: 1px;
+  translate: -50% 0;
+  background: var(--color-sand);
+}
+
+.expert__header .eyebrow {
+  justify-content: center;
+}
+
+
+@media (max-width: 1023.98px) {
+  .booking,
+  .about,
+  .expert,
+  .treatments,
+  .concerns,
+  .tech,
+  .gallery,
+  .journey,
+  .testimonials,
+  .faq-contact,
+  .visit {
+    padding-block: 88px;
+  }
+
+  .booking__intro .eyebrow {
+    justify-content: center;
   }
 }
 
 @media (max-width: 767.98px) {
-  .faq-contact__inner {
-    grid-template-columns: minmax(0, 1fr);
+  .booking,
+  .about,
+  .expert,
+  .treatments,
+  .concerns,
+  .tech,
+  .gallery,
+  .journey,
+  .testimonials,
+  .faq-contact,
+  .visit {
+    padding-block: 72px;
   }
 
-  .faq-contact__divider {
-    width: 100%;
-    height: 1px;
-    margin-block: 32px;
+  .booking__intro .eyebrow {
+    justify-content: flex-start;
   }
 
-  .faq__title {
-    text-align: left;
+  .expert__header .section-title {
+    margin-bottom: 24px;
+  }
+
+  .visit__map {
+    height: 320px;
+    min-height: 300px;
   }
 }
 

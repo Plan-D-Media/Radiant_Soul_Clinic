@@ -28,6 +28,9 @@ assets/common_concerns/HIFU-treatment.png
 assets/common_concerns/acne-marks-and-scars.png
 assets/common_concerns/hair-fall-and-thinning.png
 assets/common_concerns/body-contouring.png
+# Same photo, old file name; the page uses pigmentation-uneven-skin-tone.*
+assets/common_concerns/fairness-pigmentation.webp
+assets/common_concerns/fairness-pigmentation.jpg
 
 # Unused photo crops
 assets/images/image_3.jpeg
