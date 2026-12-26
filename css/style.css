@@ -744,7 +744,7 @@ a {
   gap: 10px;
   color: var(--color-gold-deep);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.22em;
@@ -758,7 +758,16 @@ a {
   fill: var(--color-gold);
 }
 
+/* Small desktops (1024-1279px): the text column narrows from 540px to
+   455px, so the tagline scales from 18px down (about 15.4px at 1024px) to
+   stay on one line. Tablet: 15px like mobile. */
 @media (max-width: 1279.98px) {
+  .hero__tagline {
+    font-size: clamp(15px, calc(1.75vw - 2.5px), 18px);
+  }
+}
+
+@media (max-width: 1023.98px) {
   .hero__tagline {
     font-size: 15px;
   }
@@ -767,7 +776,7 @@ a {
 @media (max-width: 767.98px) {
   .hero__tagline {
     gap: 8px;
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
